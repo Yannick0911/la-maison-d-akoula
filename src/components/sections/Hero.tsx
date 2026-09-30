@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/lib/content/site";
 import LagoonCanvas from "@/components/ui/LagoonCanvas";
 import MagneticButton from "@/components/ui/MagneticButton";
+import RotatingSeal from "@/components/ui/RotatingSeal";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -128,6 +129,11 @@ export default function Hero() {
             </Link>
           </MagneticButton>
         </div>
+      </div>
+
+      {/* Authenticity seal bottom right (Technique #5) */}
+      <div className="absolute bottom-8 right-8 z-20 hidden md:block">
+        <RotatingSeal size={120} />
       </div>
     </section>
   );

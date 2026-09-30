@@ -1,6 +1,8 @@
 import Hero from "@/components/sections/Hero";
 import Akwaba from "@/components/sections/Akwaba";
-import PinnedPavillons from "@/components/sections/PinnedPavillons";
+import TextMaskZoom from "@/components/sections/TextMaskZoom";
+import StickyPavillons from "@/components/sections/StickyPavillons";
+import LagoonDepthSection from "@/components/sections/LagoonDepthSection";
 import Pillars from "@/components/sections/Pillars";
 import ExperienceTeasers from "@/components/sections/ExperienceTeasers";
 import PressStrip from "@/components/sections/PressStrip";
@@ -36,13 +38,20 @@ export default function Home() {
         <Akwaba />
       </Reveal>
 
+      {/* Technique #9 (V10) : Texte-Masque Vidéo / Photo avec Zoom-Through */}
+      <TextMaskZoom />
+
       <MarqueeScrub items={marqueeItems} speed={1.1} />
 
-      <PinnedPavillons />
+      {/* Technique #4 (V16) : Cartes empilées collantes (Sticky Stacking) */}
+      <StickyPavillons />
 
       <section className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
         <StatRow items={stats} />
       </section>
+
+      {/* Technique #11 (I28) : Profondeur Typographique & Direction Anti-IA */}
+      <LagoonDepthSection />
 
       <Reveal>
         <Pillars />
