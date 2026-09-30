@@ -1,0 +1,66 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Room } from "@/lib/content/rooms";
+import { formatPrice } from "@/lib/currency";
+import Reveal from "@/components/ui/Reveal";
+
+export default function RoomCard({ room }: { room: Room }) {
+  return (
+    <Reveal variant="fade-up">
+      <article className="group overflow-hidden border border-stone-200/70 bg-white transition-all duration-500 hover:shadow-lg">
+        <div className="relative aspect-[16/10] overflow-hidden bg-stone-100">
+          <Image
+            src={`/images/${room.image}`}
+            alt={room.name}
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute top-4 right-4 bg-stone-950/75 backdrop-blur-md px-3.5 py-1.5 text-xs uppercase tracking-wider text-[#F4EFEA]">
+            Dès {formatPrice(room.priceFromXOF, "XOF")} / nuit
+          </div>
+        </div>
+
+        <div className="p-7">
+          <div className="flex items-center justify-between gap-4 mb-2">
+            <h3 className="font-serif text-2xl text-stone-900">{room.name}</h3>
+            <span className="text-xs uppercase tracking-widest text-stone-400">
+              {room.maxGuests} pers.
+            </span>
+          </div>
+          <p className="text-sm font-light text-stone-600 leading-relaxed">
+            {room.description}
+          </p>
+
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {room.amenities.map((amenity) => (
+              <li
+                key={amenity}
+                className="bg-stone-100 px-3 py-1 text-xs text-stone-600 font-medium tracking-wide"
+              >
+                {amenity}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex items-center justify-between pt-5 border-t border-stone-100">
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-stone-400 font-medium">
+                Tarif indicatif
+              </p>
+              <p className="font-serif text-lg text-[#C46849]">
+                {formatPrice(room.priceFromXOF, "XOF")}
+              </p>
+            </div>
+            <Link
+              href={`/reservation?room=${room.slug}`}
+              className="inline-flex items-center justify-center min-h-[44px] bg-[#C46849] px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#F4EFEA] hover:bg-[#d57858] transition-colors"
+            >
+              Réserver ce pavillon
+            </Link>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  );
+}

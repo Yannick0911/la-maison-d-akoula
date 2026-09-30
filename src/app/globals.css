@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --color-sable: #f4efea;
+  --color-sable-deep: #e8dfd4;
+  --color-terracotta: #c46849;
+  --color-terracotta-deep: #a8503a;
+  --color-azur: #2c5d63;
+  --color-azur-deep: #1e4348;
+  --color-ink: #211d1a;
+  --color-ivory: #fbf8f4;
+  --color-gold: #eacb6e;
+}
+
+@theme inline {
+  --color-sable: var(--color-sable);
+  --color-sable-deep: var(--color-sable-deep);
+  --color-terracotta: var(--color-terracotta);
+  --color-terracotta-deep: var(--color-terracotta-deep);
+  --color-azur: var(--color-azur);
+  --color-azur-deep: var(--color-azur-deep);
+  --color-ink: var(--color-ink);
+  --color-ivory: var(--color-ivory);
+  --color-gold: var(--color-gold);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+}
+
+/* Lenis Official Rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-sable);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Anti-IA static SVG grain overlay for tactile craft feeling */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Touch targets >= 44px */
+button, a, input, select, textarea {
+  min-height: 44px;
+}
