@@ -130,10 +130,10 @@ export default function LagoonWater() {
 
     // Animation loop
     let animationFrameId: number;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = (performance.now() - startTime) / 1000;
       material.uniforms.uTime.value = elapsedTime;
 
       currentMouseX += (targetMouseX - currentMouseX) * 0.05;
