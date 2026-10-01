@@ -132,7 +132,18 @@ export default function LagoonWater() {
     let animationFrameId: number;
     const startTime = performance.now();
 
+    // Pas de rendu GPU quand le hero est hors écran ou l'onglet masqué.
+    let visible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    });
+    observer.observe(container);
+
     const animate = () => {
+      if (!visible || document.hidden) {
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
       const elapsedTime = (performance.now() - startTime) / 1000;
       material.uniforms.uTime.value = elapsedTime;
 
@@ -150,6 +161,7 @@ export default function LagoonWater() {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
 
       geometry.dispose();
       material.dispose();
