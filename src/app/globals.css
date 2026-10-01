@@ -100,3 +100,9 @@ button, a, input, select, textarea {
 .animate-spin-slow {
   animation: spin-slow 24s linear infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow {
+    animation: none;
+  }
+}
