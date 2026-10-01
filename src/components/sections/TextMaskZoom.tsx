@@ -72,7 +72,10 @@ export default function TextMaskZoom() {
     return () => ctx.revert();
   }, []);
 
+  // Le <div> externe appartient à React : GSAP insère son .pin-spacer à l'intérieur,
+  // sinon React échoue à retirer la section de <main> au démontage (removeChild).
   return (
+    <div>
     <section
       ref={containerRef}
       className="relative h-screen w-full overflow-hidden bg-[#1E4348] text-[#F4EFEA] flex flex-col items-center justify-center"
@@ -132,5 +135,6 @@ export default function TextMaskZoom() {
         <div className="w-[1px] h-6 bg-[#EACB6E]/60 animate-pulse" />
       </div>
     </section>
+    </div>
   );
 }
