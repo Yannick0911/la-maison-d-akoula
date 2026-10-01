@@ -7,8 +7,13 @@
   --color-terracotta-deep: #a8503a;
   --color-azur: #2c5d63;
   --color-azur-deep: #1e4348;
+  --color-cyprus: #004741;
+  --color-mocha: #2e211b;
+  --color-cocoa: #6f4e37;
+  --color-butter: #fbf3d9;
   --color-ink: #211d1a;
   --color-ivory: #fbf8f4;
+  --color-gold: #eacb6e;
 }
 
 @theme inline {
@@ -18,8 +23,13 @@
   --color-terracotta-deep: var(--color-terracotta-deep);
   --color-azur: var(--color-azur);
   --color-azur-deep: var(--color-azur-deep);
+  --color-cyprus: var(--color-cyprus);
+  --color-mocha: var(--color-mocha);
+  --color-cocoa: var(--color-cocoa);
+  --color-butter: var(--color-butter);
   --color-ink: var(--color-ink);
   --color-ivory: var(--color-ivory);
+  --color-gold: var(--color-gold);
   --font-display: var(--font-fraunces);
   --font-serif: var(--font-fraunces);
   --font-sans: var(--font-manrope);

@@ -99,13 +99,13 @@ export default function TextMaskZoom() {
       {/* Dark luxury gradient overlay */}
       <div
         ref={overlayRef}
-        className="absolute inset-0 bg-gradient-to-b from-[#1E4348]/80 via-black/40 to-[#1B3B3F]/90 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#004741]/80 via-black/40 to-[#1B3B3F]/90 pointer-events-none"
       />
 
       {/* Content wrapper */}
       <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl select-none">
-        <p className="text-xs uppercase tracking-[0.3em] font-medium text-[#E8A38A] mb-6">
-          • Cadre naturel préservé •
+        <p className="text-xs uppercase tracking-[0.3em] font-medium text-[#EACB6E] mb-6">
+          • Sanctuaire Naturel Protégé •
         </p>
 
         {/* Zoom-through display typography */}
@@ -132,7 +132,7 @@ export default function TextMaskZoom() {
       {/* Subtle indicator bottom */}
       <div className="absolute bottom-8 z-10 flex flex-col items-center gap-2 text-[#F4EFEA]/60 text-[11px] uppercase tracking-widest pointer-events-none">
         <span>Faire défiler pour explorer</span>
-        <div className="w-[1px] h-6 bg-[#E8A38A]/60 animate-pulse motion-reduce:animate-none" />
+        <div className="w-[1px] h-6 bg-[#EACB6E]/60 animate-pulse motion-reduce:animate-none" />
       </div>
     </section>
     </div>

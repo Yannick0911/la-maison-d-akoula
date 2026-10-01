@@ -92,7 +92,7 @@ export default function StickyPavillons() {
               {/* Text & Specs Column */}
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#1E4348]">
+                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#004741]">
                     Jusqu&apos;à {room.maxGuests} invités
                   </span>
                   <h3 className="mt-2 font-display text-2xl sm:text-3xl text-[#211D1A]">

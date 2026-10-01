@@ -96,7 +96,7 @@ export default function Hero() {
         ref={contentRef}
         className="relative z-10 mx-auto w-full max-w-5xl px-6 text-center text-[#F4EFEA] lg:px-10"
       >
-        <div className="hero-eyebrow mb-6 inline-flex items-center gap-3 border border-stone-200/20 bg-stone-950/40 backdrop-blur-md px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-[#E8A38A]">
+        <div className="hero-eyebrow mb-6 inline-flex items-center gap-3 border border-stone-200/20 bg-stone-950/40 backdrop-blur-md px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-[#EACB6E]">
           <span className="w-1.5 h-1.5 rounded-full bg-[#C46849]" />
           <span>{siteConfig.positioning}</span>
         </div>
