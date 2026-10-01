@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { rooms } from "@/lib/content/rooms";
+import { rooms, PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { formatPrice } from "@/lib/currency";
 import MagneticButton from "@/components/ui/MagneticButton";
 
@@ -93,7 +93,7 @@ export default function StickyPavillons() {
               {/* Text & Specs Column */}
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#004741]">
+                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#1E4348]">
                     Jusqu&apos;à {room.maxGuests} invités
                   </span>
                   <h3 className="mt-2 font-display text-2xl sm:text-3xl text-[#211D1A]">
@@ -120,12 +120,11 @@ export default function StickyPavillons() {
                 <div className="pt-4 border-t border-[#211D1A]/10 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] uppercase tracking-wider text-[#211D1A]/60 block">
-                      À partir de
+                      Tarif estimé / nuit, selon pavillon
                     </span>
                     <span className="font-serif text-xl sm:text-2xl font-bold text-[#C46849]">
-                      {formatPrice(room.priceFromXOF, "XOF")}
+                      {formatPrice(PRICE_RANGE_XOF.min, "XOF")} – {formatPrice(PRICE_RANGE_XOF.max, "XOF")}
                     </span>
-                    <span className="text-xs text-[#211D1A]/60 ml-1">/ nuit</span>
                   </div>
 
                   <MagneticButton>

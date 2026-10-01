@@ -70,12 +70,12 @@ export default function RotatingSeal({
 
         {/* Central luxury emblem */}
         <circle cx="100" cy="100" r="42" fill="#F4EFEA" stroke="#C46849" strokeWidth="1" strokeDasharray="2 3" opacity="0.8" />
-        <circle cx="100" cy="100" r="34" fill="#004741" />
+        <circle cx="100" cy="100" r="34" fill="#1E4348" />
         
         {/* Star / Solar flower symbol */}
         <path
           d="M100 86 L103 96 L113 97 L105 103 L108 113 L100 107 L92 113 L95 103 L87 97 L97 96 Z"
-          fill="#EACB6E"
+          fill="#E8A38A"
         />
       </svg>
     </div>

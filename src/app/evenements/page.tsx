@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: "500", label: "personnes accueillies" },
+  { value: "500", label: "personnes, capacité maximale" },
   { value: "4", label: "adresses du groupe" },
-  { value: "1", label: "coordinateur dédié" },
+  { value: "5★", label: "Palace d'Assinie-Mafia" },
 ];
 
 export default function EvenementsPage() {

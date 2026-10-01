@@ -15,7 +15,7 @@ const stats = [
   { value: "5 Étoiles", label: "Palace d'Assinie" },
   { value: "4 Maisons", label: "Groupe Akoula" },
   { value: "500 Invités", label: "Capacité réceptive" },
-  { value: "+47k Membres", label: "Communauté esthète" },
+  { value: "+47k Abonnés", label: "Sur nos réseaux" },
 ];
 
 const marqueeItems = [

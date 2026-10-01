@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Room } from "@/lib/content/rooms";
+import { PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { formatPrice } from "@/lib/currency";
 import Reveal from "@/components/ui/Reveal";
 
@@ -17,7 +18,7 @@ export default function RoomCard({ room }: { room: Room }) {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute top-4 right-4 bg-stone-950/75 backdrop-blur-md px-3.5 py-1.5 text-xs uppercase tracking-wider text-[#F4EFEA]">
-            Dès {formatPrice(room.priceFromXOF, "XOF")} / nuit
+            Tarif à confirmer
           </div>
         </div>
 
@@ -46,10 +47,10 @@ export default function RoomCard({ room }: { room: Room }) {
           <div className="mt-8 flex items-center justify-between pt-5 border-t border-stone-100">
             <div>
               <p className="text-[10px] uppercase tracking-widest text-stone-400 font-medium">
-                Tarif indicatif
+                Tarif estimé / nuit, selon pavillon
               </p>
               <p className="font-serif text-lg text-[#C46849]">
-                {formatPrice(room.priceFromXOF, "XOF")}
+                {formatPrice(PRICE_RANGE_XOF.min, "XOF")} – {formatPrice(PRICE_RANGE_XOF.max, "XOF")}
               </p>
             </div>
             <Link

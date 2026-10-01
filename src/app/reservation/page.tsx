@@ -20,7 +20,7 @@ export default async function ReservationPage({
         as="h1"
         eyebrow="Réservation"
         title="Réservez votre séjour à La Maison d'Akoula"
-        subtitle="Sélectionnez votre pavillon, vos dates et votre devise — notre équipe confirme votre réservation sous 24h."
+        subtitle="Sélectionnez votre pavillon, vos dates et votre devise — notre équipe vous recontacte pour confirmer votre réservation."
         align="center"
       />
 

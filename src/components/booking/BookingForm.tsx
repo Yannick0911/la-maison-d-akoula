@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { rooms } from "@/lib/content/rooms";
+import { rooms, PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { convertPrice, formatPrice, type CurrencyCode } from "@/lib/currency";
 import { validateStayDates, validateGuestCount } from "@/lib/booking-validation";
 import CurrencySelector from "@/components/booking/CurrencySelector";
@@ -30,7 +30,8 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
     return Math.max(0, Math.round(diff / MS_PER_NIGHT));
   }, [checkIn, checkOut]);
 
-  const totalXOF = nights * room.priceFromXOF;
+  const totalMinXOF = nights * PRICE_RANGE_XOF.min;
+  const totalMaxXOF = nights * PRICE_RANGE_XOF.max;
 
   function handleStepOneSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -51,7 +52,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
       <div className="rounded-2xl border border-azur/20 bg-ivory p-10 text-center">
         <h2 className="font-display text-2xl text-ink">Votre demande a été transmise</h2>
         <p className="mt-4 text-ink/70">
-          Merci {name.split(" ")[0] || ""}. Notre équipe vous recontactera sous 24h à{" "}
+          Merci {name.split(" ")[0] || ""}. Notre équipe vous recontactera à{" "}
           <span className="font-medium text-ink">{email}</span> pour finaliser votre
           réservation du {room.name} du {checkIn} au {checkOut}.
         </p>
@@ -162,10 +163,10 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
               {guests > 1 ? "s" : ""}
             </p>
             <p className="mt-2 font-display text-3xl text-terracotta">
-              {formatPrice(convertPrice(totalXOF, currency), currency)}
+              {formatPrice(convertPrice(totalMinXOF, currency), currency)} – {formatPrice(convertPrice(totalMaxXOF, currency), currency)}
             </p>
             <p className="mt-1 text-xs text-ink/50">
-              Estimation indicative — tarif confirmé par notre équipe.
+              Fourchette estimée selon pavillon (brief client) — tarif exact à confirmer par notre équipe.
             </p>
           </div>
 

@@ -62,7 +62,7 @@ export default function LagoonDepthSection() {
         className="pointer-events-none absolute inset-x-0 top-12 text-center will-change-transform opacity-15"
         aria-hidden="true"
       >
-        <span className="font-display font-black text-[22vw] leading-none uppercase tracking-tighter text-[#004741]">
+        <span className="font-display font-black text-[22vw] leading-none uppercase tracking-tighter text-[#1E4348]">
           PALACE
         </span>
       </div>
@@ -77,32 +77,21 @@ export default function LagoonDepthSection() {
 
             <h2 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl text-[#211D1A] leading-[1.12]">
               L&apos;art de vivre solaire,{" "}
-              <span className="italic font-normal text-[#004741]">
+              <span className="italic font-normal text-[#1E4348]">
                 entre ciel et eaux
               </span>
             </h2>
 
             <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#211D1A]/80 max-w-lg">
-              Conçu comme un havre de sérénité brute et précieuse, La Maison d&apos;Akoula
-              réinvente le luxe ivoirien. Une architecture aux essences locales,
-              baignée par la brise marine et bercée par le miroir de la lagune.
+              Le luxe, c&apos;est de pouvoir posséder du temps et de l&apos;espace : un cadre
+              naturel préservé, entre les eaux douces de la lagune et l&apos;océan Atlantique.
             </p>
-
-            {/* Handwritten Anti-AI Note & Signature */}
-            <div className="mt-8 border-l-2 border-[#C46849] pl-5 py-1">
-              <p className="font-serif italic text-lg sm:text-xl text-[#6F4E37]">
-                « Ici, chaque coucher de soleil sur la lagune est une cérémonie silencieuse. »
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-widest text-[#211D1A]/60 font-sans">
-                — Direction de La Maison d&apos;Akoula
-              </p>
-            </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <MagneticButton>
                 <Link
                   href="/reservation"
-                  className="inline-flex items-center justify-center bg-[#004741] px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#F4EFEA] hover:bg-[#0E3D38] transition-colors shadow-md"
+                  className="inline-flex items-center justify-center bg-[#1E4348] px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#F4EFEA] hover:bg-[#0E3D38] transition-colors shadow-md"
                 >
                   Découvrir les Séjours
                 </Link>
@@ -110,7 +99,7 @@ export default function LagoonDepthSection() {
 
               <Link
                 href="/galerie"
-                className="text-xs uppercase tracking-[0.18em] font-semibold text-[#004741] hover:text-[#C46849] transition-colors underline underline-offset-8"
+                className="text-xs uppercase tracking-[0.18em] font-semibold text-[#1E4348] hover:text-[#C46849] transition-colors underline underline-offset-8"
               >
                 Explorer la galerie
               </Link>
@@ -133,7 +122,7 @@ export default function LagoonDepthSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-6 left-6 right-6 text-white text-xs uppercase tracking-widest">
                 <p className="font-serif text-base italic">Domaine Privé</p>
-                <p className="opacity-80">Assinie-Mafia, PK 8.5</p>
+                <p className="opacity-80">Assinie-Mafia, Côte d&apos;Ivoire</p>
               </div>
             </div>
 

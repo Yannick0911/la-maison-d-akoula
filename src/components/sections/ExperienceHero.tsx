@@ -58,7 +58,7 @@ export default function ExperienceHero({ experience }: { experience: Experience 
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-6 text-[#F4EFEA] lg:px-12">
-        <span className="text-xs uppercase tracking-[0.28em] text-[#EACB6E] font-medium block mb-3">
+        <span className="text-xs uppercase tracking-[0.28em] text-[#E8A38A] font-medium block mb-3">
           Expérience Signature
         </span>
         <h1 className="font-serif text-4xl sm:text-6xl text-[#F4EFEA] leading-tight mb-4">

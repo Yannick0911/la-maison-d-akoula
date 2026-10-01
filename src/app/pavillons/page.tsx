@@ -30,7 +30,7 @@ export default function PavillonsPage() {
 
       <CTABand
         title="Prêt à réserver votre séjour ?"
-        body="Choisissez vos dates et votre devise, notre équipe confirme votre réservation sous 24h."
+        body="Choisissez vos dates et votre devise, notre équipe vous recontacte pour confirmer votre réservation."
         ctaLabel="Commencer ma réservation"
         ctaHref="/reservation"
       />

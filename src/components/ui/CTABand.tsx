@@ -14,9 +14,9 @@ export default function CTABand({
 }) {
   return (
     <section className="relative overflow-hidden bg-[#2C5D63] px-6 py-24 text-center text-[#F4EFEA] lg:px-12">
-      <div className="absolute inset-0 bg-[radial-gradient(#eacb6e_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
+      <div className="absolute inset-0 bg-[radial-gradient(#f4efea_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
       <div className="relative z-10 mx-auto max-w-3xl">
-        <span className="text-xs uppercase tracking-[0.25em] text-[#EACB6E] font-medium block mb-4">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#F4EFEA]/85 font-medium block mb-4">
           Événements & Célébrations Privées
         </span>
         <h2 className="font-serif text-3xl sm:text-5xl leading-tight mb-6">
