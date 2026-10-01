@@ -31,7 +31,6 @@ export default function StickyPavillons() {
         if (index < cards.length - 1) {
           gsap.to(card, {
             scale: 0.94,
-            opacity: 0.85,
             ease: "power2.out",
             scrollTrigger: {
               trigger: cards[index + 1],

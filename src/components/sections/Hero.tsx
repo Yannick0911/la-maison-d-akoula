@@ -37,14 +37,14 @@ export default function Hero() {
         .fromTo(
           ".hero-title-word",
           { opacity: 0, y: 35, rotateX: -20 },
-          { opacity: 1, y: 0, rotateX: 0, stagger: 0.08, duration: 1.1 },
-          "-=0.5"
+          { opacity: 1, y: 0, rotateX: 0, stagger: 0.06, duration: 1.1 },
+          "-=0.8"
         )
         .fromTo(
           ".hero-cta",
           { opacity: 0, y: 20 },
           { opacity: 1, y: 0, stagger: 0.12, duration: 0.8 },
-          "-=0.4"
+          "-=0.9"
         );
 
       // Scroll-linked depth parallax on background image
