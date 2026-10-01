@@ -1,61 +1,51 @@
-# Plan de Mouvement & Effets : La Maison d'Akoula (v2 Vitrine Premium)
+# Plan de mouvement & effets : La Maison d'Akoula (vitrine premium)
 
-Ce document formalise l'inventaire des 9 recettes de mouvement intégrées au site, conforme à la Règle 40 (Vitrine Premium) et à la Règle 45 (Tendances 2026), avec ancrage mesuré dans les sites d'inspiration (`thedrake.ca` et `scorpios.com`).
+Inventaire des recettes **réellement présentes dans le code** (Règle 40, Règle 45), vérifié par audit le 2026-10-01
+(mesures `getComputedStyle` sur 11 paliers de défilement, voir `PROJECT_STATUS.md`). Ce plan remplace la version
+initiale qui annonçait des effets absents (pin des pavillons, cartes à stagger + clip-path, bouton « Conciergerie »,
+Three.js sur le Beach Club, marquee sur `/le-groupe`).
 
----
+Ancrage §3 de la règle 40 : les fichiers `<prefix>_EFFETS.md` des sites d'inspiration n'ont pas été retrouvés lors de
+l'audit ; les sources `thedrake.ca` / `scorpios.com` citées dans la première version sont donc **non vérifiées** et
+ne sont plus affirmées ici.
 
-## 1. Tableau d'inventaire des recettes
+## 1. Recettes livrées
 
-| Effet observé | Source (Inspiration / Règle) | Recette | Emplacement dans le site | Repli mobile & reduced-motion |
+| Effet | Recette | Composant | Emplacement | Repli mobile & reduced-motion |
 |---|---|---|---|---|
-| **Hero animé cinématographique** : Parallaxe multicouche de profondeur + timeline d'entrée coordonnée | Règle 40 (#1) & Règle 45 (#3, style Firewatch/Cyprus & Sand) | Timeline GSAP au montage : révélation en cascade du monogramme, du titre en typographie Fraunces, du sous-titre et des CTA, avec décalage de vitesse de défilement (parallaxe) sur le visuel de fond | Hero d'accueil (`/`) et sections d'ouverture des pages intérieures | Opacité 1 directe, suppression des décalages `translateY`, image de fond préchargée en priorité avec poster statique |
-| **Révélation de texte liée au scroll** : Scrub mot par mot sur passage éditorial | Règle 40 (#2) & Règle 45 (#2, masques scrub progressifs) | Découpage du paragraphe en tokens `span.word-wrap` ; ScrollTrigger avec `scrub: 0.8` faisant passer chaque mot de `opacity: 0.15, y: 15px` à `opacity: 1, y: 0px` au fil de la lecture | Section Akwaba & Manifeste du luxe (`/`), Histoire et Art de Vivre (`/le-groupe`) | Texte complet affiché à opacité 100% sans découpage interactif ni scrub sous `prefers-reduced-motion` |
-| **Section épinglée (pinning) & Parallaxe de cartes** : Défilement différentiel avec conteneur fixé | `scorpios.com` [MESURÉ] (`div.cardWrapper.last` pin: true scrub: 1 et `div.image.image--parallax` scrub: true) | ScrollTrigger avec `pin: true` et `scrub: 1` sur la vitrine des pavillons : la colonne de gauche reste épinglée pendant que les cartes et photos glissent en décalé avec parallaxe vertical de 80px | Vitrine Pavillons d'exception sur `/` et sélection signature sur `/pavillons` | Disposition normale en grille/flex verticale sans épinglage sur mobile (`< 768px`) et sous `prefers-reduced-motion` |
-| **Transition de page cinématographique** : Rideau de scène fluide lors des changements de route | `thedrake.ca` [MESURÉ] (Section 7, transition 100-600ms avec calque et classes d'état de transition) & Règle 40 (#4) | Écouteur de route Next.js (App Router `usePathname`) déclenchant un voile satiné aux teintes terre cuite et sable fin (`#C46849` / `#F4EFEA`) avec easing `power2.inOut` (450ms) | Global (`src/components/layout/PageTransition.tsx`) | Désactivation totale du rideau sous `prefers-reduced-motion` (changement de page instantané natif) |
-| **Moment WebGL / Three.js sobre** : Ondulations lagunaires interactives et réfraction de lumière | Règle 40 (#5) | Canvas 3D Three.js avec shader d'eau lagunaire réagissant doucement aux mouvements du pointeur (surface plane avec ondelettes sinusoïdales, reflet doré solaire). Chargement différé via `dynamic(() => import(...), { ssr: false })` | Section immersion lagunaire sur `/` et arrière-plan immersif du Beach Club | Poster statique haute définition (`hero-lagune.jpg`), aucun calcul GPU mobile (`pointer: coarse`) ou en mode réduction de mouvement |
-| **Révélation de cartes avec décalage (stagger) & clip-path** : Élévation et ouverture de masque | `thedrake.ca` [MESURÉ] (`li.c-listing-properties_item` transform matrix Y 40 -> 0 + `div.c-push-large` clipPath) | ScrollTrigger déclenchant une timeline échelonnée (`stagger: 0.12s`) avec translation verticale `y: 40 -> 0`, montée d'opacité et ouverture douce du masque `clip-path: inset(0% round 8px)` | Grilles d'expériences, cartes de restaurants et sélection d'espaces réceptifs | Cartes affichées sans masque restrictif ni décalage temporel |
-| **Boutons CTA magnétiques** : Attraction douce vers le pointeur | Règle 40 (#7) & Règle 45 (#10) | Interpolation fluide `quickTo` sur `x` et `y` (force d'attraction 0.35, zone d'action 60px) avec retour élastique amorti lors de la sortie | Boutons d'action principaux ("Réserver un Pavillon", "Contacter la Conciergerie") | Actif uniquement sous `@media (pointer: fine)`. Strictement désactivé sur écran tactile |
-| **Marquee éditorial géant synchronisé au scroll** : Bandeau typographique démesuré à vitesse variable | Règle 40 (#9) & Règle 45 (#9) | Bandeau typographique défilant « LA MAISON D'AKOULA · LE PALACE D'ASSINIE-MAFIA · LAGUNE & OCÉAN » dont la translation horizontale s'accélère lors du défilement actif grâce au `velocity` de ScrollTrigger | Séparation éditoriale sur `/` et bandeau de prestige sur `/le-groupe` | Défilement CSS doux à vitesse constante, arrêt sous `prefers-reduced-motion` |
-| **Compteurs numériques animés (Stats Prestige)** : Incrémentation fluide lors de l'apparition | Règle 40 (#11) | Tween GSAP incrémentant la valeur numérique des compteurs (4 Pavillons, 5 Étoiles, 500 Invités, 47k Abonnés) sur 1.4s avec easing `power2.out` dès que la section entre dans le viewport | Rangée de statistiques de prestige (`StatRow`) sur `/` et `/le-groupe` | Affichage immédiat des valeurs chiffrées finales |
+| Hero animé (règle 40 #1) | Timeline GSAP d'entrée (eyebrow, mots du titre en cascade `rotateX`, CTA) + parallaxe du fond `yPercent: 20` en scrub | `sections/Hero.tsx` | `/` | reduced : aucun effet, contenu visible ; image `priority` |
+| Parallaxe d'ouverture | Parallaxe du visuel de fond | `sections/ExperienceHero.tsx` | `/restaurant`, `/beach-club`, `/brunch`, `/evenements` | reduced : aucun effet |
+| Révélation de texte au scroll (règle 40 #2) | Découpage en mots `.reveal-word`, `opacity .15 -> 1`, `y 12px -> 0`, ScrollTrigger scrub ; texte brut dans le DOM | `ui/TextReveal.tsx` | `/` (section Akwaba, 2 paragraphes) | reduced : texte plein, sans scrub |
+| Section épinglée (règle 40 #3) | `pin: true` + zoom-through du mot « ASSINIE » (`scale 1 -> 4,8`) révélant la photo, scrub 1. Le composant est enveloppé d'un `<div>` React : GSAP place son `.pin-spacer` dedans (sinon `removeChild` en navigation) | `sections/TextMaskZoom.tsx` | `/` | reduced : section statique ; sur mobile le pin reste actif |
+| Parallaxe 2 couches | Texte « PALACE » et photo en sens opposés (±77 px), rotation du sceau au scroll | `sections/LagoonDepthSection.tsx`, `ui/RotatingSeal.tsx` | `/` | reduced : aucun mouvement ; le spin CSS du sceau est coupé par `@media (prefers-reduced-motion)` |
+| Révélation par clip-path (#10) | `clip-path: inset(12% 8% round 4px) -> inset(0%)` + zoom image, scrub | `sections/Akwaba.tsx` | `/` | reduced : image pleine |
+| Transition de page (règle 40 #4) | Rideau GSAP dégradé terracotta -> azur, 0,35 s aller + 0,45 s retour, déclenché par `usePathname`. **Limite connue** : joué après le changement de route (la nouvelle page est visible ~170 ms avant d'être couverte) | `layout/PageTransition.tsx` | Global | reduced : rideau désactivé |
+| Moment Three.js (règle 40 #5) | Shader d'eau lagunaire interactif, chargé par `next/dynamic` `ssr: false` **uniquement** si pointeur fin + mouvement autorisé + WebGL ; rendu suspendu hors écran | `ui/LagoonCanvas.tsx`, `ui/LagoonWater.tsx` | Hero `/` (pas d'autre page) | Mobile (`pointer: coarse`), reduced, sans WebGL : aucun chunk Three chargé, photo du hero seule |
+| Cartes empilées collantes (#6) | `position: sticky` + `scale 1 -> .94` quand la carte suivante recouvre (plus de fondu d'opacité) | `sections/StickyPavillons.tsx` | `/` | reduced : cartes statiques |
+| Bouton magnétique (#7) | `quickTo`/tween `x`,`y` vers le pointeur, retour `elastic.out` ; zone = l'élément lui-même | `ui/MagneticButton.tsx` | CTA du hero, header, cartes, bandeau CTA, section lagune | `pointer: fine` uniquement ; absent en tactile et reduced |
+| Marquee géant (#9) | Translation horizontale liée au scroll (vitesse) | `ui/MarqueeScrub.tsx` | `/` seulement | reduced : arrêt |
+| Compteurs de prestige (#11) | Incrément 1,6 s `power2.out` à l'entrée dans le viewport : « 5 Étoiles », « 4 Maisons », « 500 Invités », « +47k Abonnés » (chiffres du brief) | `ui/StatRow.tsx` | `/`, `/evenements` | reduced : valeurs finales |
+| Révélations génériques | Fondu + montée (`Reveal`). **Non comptée comme recette** (règle d'exclusion) | `ui/Reveal.tsx` | `/`, cartes | reduced : visible |
 
----
+## 2. Recettes non livrées
 
-## 2. Synchronisation Lenis + ScrollTrigger
+| Recette | Pourquoi |
+|---|---|
+| #8 Distorsion d'image au survol | Non livrée en v2 ; hors périmètre de cet audit (aucune recette obligatoire manquante) |
+| #12 Défilement horizontal épinglé | Idem |
+| #13 Préchargeur | Idem |
+| #14 Fond vidéo avec poster | Aucune vidéo fournie par le client |
+| #15 Micro-interactions de cartes | Survol CSS seulement (`hover:`), non mesuré |
 
-L'intégration respecte scrupuleusement le protocole officiel de Lenis (v1.3+) :
+## 3. Synchronisation Lenis + ScrollTrigger (`layout/SmoothScroll.tsx`)
 
-```typescript
-import Lenis from 'lenis';
-import 'lenis/dist/lenis.css';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+`new Lenis({ autoRaf: false, ... })`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.add((t) => lenis.raf(t * 1000))`,
+`gsap.ticker.lagSmoothing(0)` ; au démontage `ticker.remove` + `lenis.destroy()`. `touchMultiplier: 1.2`.
+Lenis n'est pas initialisé sous `prefers-reduced-motion` (lecture unique au montage, pas d'écoute de changement).
 
-gsap.registerPlugin(ScrollTrigger);
+## 4. Gardes techniques
 
-const lenis = new Lenis({
-  autoRaf: false,
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  touchMultiplier: 1.5,
-});
-
-lenis.on('scroll', ScrollTrigger.update);
-
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000);
-});
-
-gsap.ticker.lagSmoothing(0);
-```
-
-Au démontage du composant racine, `lenis.destroy()` et `gsap.ticker.remove(...)` sont appelés.
-
----
-
-## 3. Gardes techniques & Accessibilité
-
-- `prefers-reduced-motion: reduce` : vérifié systématiquement via `window.matchMedia('(prefers-reduced-motion: reduce)')` dans chaque hook et composant d'effet.
-- `pointer: fine` : vérifié pour tous les comportements de curseur ou boutons magnétiques.
-- Propriétés animées : strictement limitées aux propriétés accélérées matériellement (`transform`, `opacity`, `clip-path`, `filter`).
-- Aucune fuite mémoire : chaque animation est bornée dans un `gsap.context()` nettoyé dans le `return () => ctx.revert()`.
+- `prefers-reduced-motion` : `matchMedia` en tête de chaque effet GSAP, plus `@media (prefers-reduced-motion: reduce)` pour le spin CSS du sceau et `motion-reduce:animate-none` pour la pulsation. Évalué une fois au montage.
+- Propriétés animées : `transform`, `opacity`, `clip-path` uniquement.
+- Nettoyage : `gsap.context()` + `ctx.revert()` dans chaque composant ; Three : `cancelAnimationFrame`, `dispose`, `IntersectionObserver.disconnect`.
+- Écarts connus avec la règle 40 §6 : `elastic.out` du bouton magnétique (rebond léger), hero visible avant l'entrée GSAP (flash au chargement).
