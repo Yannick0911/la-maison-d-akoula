@@ -26,6 +26,7 @@ export const siteConfig = {
     address: "Route d'Assinie-Mafia, Côte d'Ivoire",
     phone: "+225 07 79 49 34 79",
     email: "contact@akoula.ci",
+    whatsapp: "https://wa.me/2250779493479",
   },
   social: {
     instagram: "https://www.instagram.com/lamaisondakoula/",

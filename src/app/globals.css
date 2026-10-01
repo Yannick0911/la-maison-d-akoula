@@ -21,6 +21,7 @@
   --color-ink: var(--color-ink);
   --color-ivory: var(--color-ivory);
   --font-display: var(--font-fraunces);
+  --font-serif: var(--font-fraunces);
   --font-sans: var(--font-manrope);
 }
 
@@ -95,4 +96,9 @@ button, a, input, select, textarea {
   .animate-spin-slow {
     animation: none;
   }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta-deep);
+  outline-offset: 3px;
 }

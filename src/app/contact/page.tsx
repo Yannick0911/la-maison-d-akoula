@@ -33,6 +33,17 @@ export default function ContactPage() {
           </div>
           <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+              WhatsApp
+            </p>
+            <a
+              href={siteConfig.contact.whatsapp}
+              className="mt-2 block text-ink/80 hover:text-terracotta"
+            >
+              {siteConfig.contact.phone}
+            </a>
+          </div>
+          <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
               Email
             </p>
             <a
