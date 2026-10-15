@@ -21,7 +21,12 @@ export default function PavillonsPage() {
           subtitle="Chaque pavillon Akoula offre un rapport intime à la lagune ou à l'océan, dans un confort résolument contemporain."
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <p className="mt-6 text-sm text-ink/70">
+          Noms, capacités et équipements des pavillons : contenu provisoire, à confirmer avec la
+          Maison avant la mise en ligne.
+        </p>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
           {rooms.map((room) => (
             <RoomCard key={room.slug} room={room} />
           ))}
@@ -30,7 +35,7 @@ export default function PavillonsPage() {
 
       <CTABand
         title="Prêt à réserver votre séjour ?"
-        body="Choisissez vos dates et votre devise, notre équipe vous recontacte pour confirmer votre réservation."
+        body="Choisissez vos dates et votre devise, puis envoyez votre demande pré-remplie par WhatsApp."
         ctaLabel="Commencer ma réservation"
         ctaHref="/reservation"
       />
