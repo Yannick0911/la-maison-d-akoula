@@ -1,10 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "@/lib/motion";
+
+// Texture du lettrage : version optimisée par next/image (1200 px), pas le JPEG source.
+const maskTexture = getImageProps({
+  src: "/images/hero-lagune.jpg",
+  alt: "",
+  width: 1200,
+  height: 900,
+}).props.src;
 
 export default function TextMaskZoom() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -88,7 +96,6 @@ export default function TextMaskZoom() {
           src="/images/hero-lagune.jpg"
           alt="Vue aérienne de La Maison d'Akoula entre lagune et océan"
           fill
-          priority
           sizes="100vw"
           className="object-cover"
         />
@@ -110,7 +117,7 @@ export default function TextMaskZoom() {
         <h2
           ref={textRef}
           style={{
-            backgroundImage: "url('/images/hero-lagune.jpg')",
+            backgroundImage: `url(${maskTexture})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
