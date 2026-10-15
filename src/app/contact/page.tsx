@@ -4,6 +4,10 @@ import { siteConfig } from "@/lib/content/site";
 import { mailtoHref, telHref, waHref } from "@/lib/contact";
 
 const { phone, email } = siteConfig.contact;
+// Adresse sourcée (akoula.ci) : recherche Google Maps, sans iframe ni script tiers.
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${siteConfig.name}, ${siteConfig.contact.address}`
+)}`;
 const channels = [
   { label: "Téléphone", href: telHref(phone), text: phone },
   { label: "WhatsApp", href: waHref(phone), text: phone },
@@ -42,7 +46,20 @@ export default function ContactPage() {
               )}
             </div>
           ))}
-          <div className="aspect-[4/3] rounded-2xl bg-[radial-gradient(circle_at_30%_20%,var(--color-azur)_0%,var(--color-ink)_70%)]" />
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex aspect-[4/3] flex-col justify-end rounded-2xl bg-[radial-gradient(circle_at_30%_20%,var(--color-azur)_0%,var(--color-ink)_70%)] p-6 text-ivory"
+          >
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              Itinéraire
+            </span>
+            <span className="mt-2 font-display text-2xl">{siteConfig.contact.address}</span>
+            <span className="mt-3 text-sm underline underline-offset-4 group-hover:text-gold">
+              Ouvrir dans Google Maps
+            </span>
+          </a>
         </div>
 
         <form
