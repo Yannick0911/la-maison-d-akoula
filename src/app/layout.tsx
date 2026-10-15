@@ -6,6 +6,7 @@ import PageTransition from "@/components/layout/PageTransition";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/lib/content/site";
+import { isDemo } from "@/lib/site-mode";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  // Maquette de démonstration : jamais indexée tant que SITE_MODE ne vaut pas "production".
+  robots: isDemo() ? { index: false, follow: false } : undefined,
   openGraph: {
     title: `${siteConfig.name} — ${siteConfig.positioning}`,
     description: siteConfig.description,
