@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/content/site";
 import { properties } from "@/lib/content/properties";
+import { mailtoHref, telHref, waHref } from "@/lib/contact";
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { phone, email } = siteConfig.contact;
+  const tel = telHref(phone);
+  const wa = waHref(phone);
+  const mail = mailtoHref(email);
 
   return (
     <footer className="border-t border-ink/10 bg-azur text-ivory">
@@ -74,27 +79,27 @@ export default function Footer() {
           </p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
             <li>{siteConfig.contact.address}</li>
-            <li>
-              <a
-                href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-                className="hover:text-ivory"
-              >
-                {siteConfig.contact.phone}
-              </a>
-            </li>
-            <li>
-              <a href={siteConfig.contact.whatsapp} className="hover:text-ivory">
-                WhatsApp
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="hover:text-ivory"
-              >
-                {siteConfig.contact.email}
-              </a>
-            </li>
+            {tel && (
+              <li>
+                <a href={tel} className="hover:text-ivory">
+                  {phone}
+                </a>
+              </li>
+            )}
+            {wa && (
+              <li>
+                <a href={wa} className="hover:text-ivory">
+                  WhatsApp
+                </a>
+              </li>
+            )}
+            {mail && (
+              <li>
+                <a href={mail} className="hover:text-ivory">
+                  {email}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

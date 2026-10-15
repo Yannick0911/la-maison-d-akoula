@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/lib/content/site";
+import { mailtoHref, telHref, waHref } from "@/lib/contact";
+
+const { phone, email } = siteConfig.contact;
+const channels = [
+  { label: "Téléphone", href: telHref(phone), text: phone },
+  { label: "WhatsApp", href: waHref(phone), text: phone },
+  { label: "Email", href: mailtoHref(email), text: email },
+];
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,44 +28,25 @@ export default function ContactPage() {
             </p>
             <p className="mt-2 text-ink/80">{siteConfig.contact.address}</p>
           </div>
-          <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
-              Téléphone
-            </p>
-            <a
-              href={`tel:${siteConfig.contact.phone.replace(/\s/g, "")}`}
-              className="mt-2 block text-ink/80 hover:text-terracotta"
-            >
-              {siteConfig.contact.phone}
-            </a>
-          </div>
-          <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
-              WhatsApp
-            </p>
-            <a
-              href={siteConfig.contact.whatsapp}
-              className="mt-2 block text-ink/80 hover:text-terracotta"
-            >
-              {siteConfig.contact.phone}
-            </a>
-          </div>
-          <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
-              Email
-            </p>
-            <a
-              href={`mailto:${siteConfig.contact.email}`}
-              className="mt-2 block text-ink/80 hover:text-terracotta"
-            >
-              {siteConfig.contact.email}
-            </a>
-          </div>
+          {channels.map((channel) => (
+            <div key={channel.label} className="rounded-2xl border border-ink/10 bg-ivory p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+                {channel.label}
+              </p>
+              {channel.href ? (
+                <a href={channel.href} className="mt-2 block text-ink/80 hover:text-terracotta">
+                  {channel.text}
+                </a>
+              ) : (
+                <p className="mt-2 text-ink/60">En version finale, ce canal sera relié à l&apos;équipe.</p>
+              )}
+            </div>
+          ))}
           <div className="aspect-[4/3] rounded-2xl bg-[radial-gradient(circle_at_30%_20%,var(--color-azur)_0%,var(--color-ink)_70%)]" />
         </div>
 
         <form
-          action={`mailto:${siteConfig.contact.email}`}
+          action={mailtoHref(email) ?? undefined}
           method="post"
           encType="text/plain"
           className="space-y-6 rounded-2xl border border-ink/10 bg-ivory p-8"
