@@ -88,13 +88,10 @@ export default function LagoonDepthSection() {
               baignée par la brise marine et bercée par le miroir de la lagune.
             </p>
 
-            {/* Note éditoriale & Signature */}
+            {/* Note éditoriale (texte illustratif, sans attribution) */}
             <div className="mt-8 border-l-2 border-[#C46849] pl-5 py-1">
               <p className="font-serif italic text-lg sm:text-xl text-[#6F4E37]">
                 « Ici, chaque coucher de soleil sur la lagune est une cérémonie silencieuse. »
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-widest text-[#211D1A]/60 font-sans">
-                — Direction de La Maison d&apos;Akoula
               </p>
             </div>
 

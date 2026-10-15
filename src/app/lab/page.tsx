@@ -1501,7 +1501,7 @@ export default function SolarCinematicLab() {
             <PalmTreeIcon className="w-4 h-4 text-[#ECC36F]" />
             ACTE III · SÉLECTION EXCLUSIVE
           </span>
-          <span className="opacity-80">CINQ PAVILLONS PRIVÉS</span>
+          <span className="opacity-80">QUATRE PAVILLONS &amp; LA PLAGE</span>
         </div>
 
         {/* Dalle 2 Espresso Sombre */}
@@ -1531,7 +1531,7 @@ export default function SolarCinematicLab() {
             <span>Acte III · Déambulation des Demeures</span>
           </div>
           <span className="text-[10px] font-mono uppercase text-[#C4623C] tracking-[0.25em] bg-white/70 px-3 py-1 rounded-full border border-[#E0D5C5]">
-            5 Pavillons d&apos;Auteur
+            4 Pavillons &amp; le Beach Club
           </span>
         </div>
 
@@ -1782,7 +1782,7 @@ export default function SolarCinematicLab() {
                 </div>
                 <h3 className="text-3xl md:text-4xl font-italiana text-[#1C1714] mb-2">Villa Akoula</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
-                  Résidence royale d&apos;exception avec patio d&apos;eau et service d&apos;un majordome dédié.
+                  Résidence royale d&apos;exception avec patio d&apos;eau et majordome sur demande.
                 </p>
                 <Link
                   href="/reservation?room=villa-akoula"
@@ -1840,10 +1840,10 @@ export default function SolarCinematicLab() {
                 </div>
                 <h3 className="text-2xl md:text-3xl font-italiana text-[#1C1714] mb-2">Le Beach Club</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
-                  Tentes berbères et cocktails d&apos;auteur sous les alizés.
+                  Cabanas face à l&apos;océan et cocktails d&apos;auteur sous les alizés.
                 </p>
                 <Link
-                  href="/reservation?room=beach-club"
+                  href="/beach-club"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-[#D4A348] hover:text-[#1C1714] transition-colors font-semibold"
                 >
                   <span>Explorer le Club</span>
