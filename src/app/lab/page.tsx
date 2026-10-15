@@ -1462,7 +1462,7 @@ export default function SolarCinematicLab() {
             data-parallax-y="-0.8"
             className="absolute left-[5%] md:left-[8%] top-[38%] z-40 max-w-sm pointer-events-none will-change-transform"
           >
-            <div className="bg-[#FAF7F2]/95 backdrop-blur-md p-6 border-l-4 border-[#C4623C] shadow-xl border border-[#E6DDD0]">
+            <div className="bg-[#FAF7F2]/95 backdrop-blur-md p-6 shadow-xl border border-[#E6DDD0]">
               <PalmBranchIcon className="w-8 h-3 text-terracotta-deep mb-2" />
               <p className="font-serif italic text-xl md:text-2xl text-[#1C1714] leading-snug">
                 « L&apos;architecture ne s&apos;impose pas à Assinie. Elle écoute la lagune et s&apos;incline. »
@@ -1585,7 +1585,7 @@ export default function SolarCinematicLab() {
               </div>
 
               {/* Cartouche Éditorial Découplé */}
-              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#C4623C] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
+              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-terracotta-deep font-italiana text-2xl">Planche I</span>
                   <span className="text-[11px] tracking-[0.2em]">180 m² · Sur Pilotis</span>
@@ -1644,7 +1644,7 @@ export default function SolarCinematicLab() {
                 />
               </div>
 
-              <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[58%] -bottom-4 md:bottom-4 left-0 md:-left-4 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#D4A348] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
+              <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[58%] -bottom-4 md:bottom-4 left-0 md:-left-4 bg-white/95 backdrop-blur-xl border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-gold-deep font-italiana text-2xl">Planche II</span>
                   <span className="text-[11px] tracking-[0.2em]">220 m² · Vue Canopée</span>
@@ -1702,7 +1702,7 @@ export default function SolarCinematicLab() {
                 />
               </div>
 
-              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[48%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#1E3F38] border-[#D8CEBE] p-6 md:p-8 shadow-xl rotate-1 will-change-transform">
+              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[48%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-[#D8CEBE] p-6 md:p-8 shadow-xl rotate-1 will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-[#1E3F38] font-italiana text-2xl">Planche III</span>
                   <span className="text-[11px] tracking-[0.2em]">195 m² · Front de Mer</span>
@@ -1760,7 +1760,7 @@ export default function SolarCinematicLab() {
                 />
               </div>
 
-              <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[48%] -bottom-4 md:bottom-4 left-0 md:left-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#C4623C] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
+              <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[48%] -bottom-4 md:bottom-4 left-0 md:left-2 bg-white/95 backdrop-blur-xl border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-terracotta-deep font-italiana text-2xl">Planche IV — Le Joyau</span>
                   <span className="text-[11px] tracking-[0.2em]">450 m² · Piscine Privée</span>
@@ -1818,7 +1818,7 @@ export default function SolarCinematicLab() {
                 />
               </div>
 
-              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-4 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#D4A348] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
+              <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-4 bg-white/95 backdrop-blur-xl border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-gold-deep font-italiana text-2xl">Planche V</span>
                   <span className="text-[11px] tracking-[0.2em]">Domaine Sable</span>
