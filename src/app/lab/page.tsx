@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /* ═══════════════════════════════════════════════════════════════════
-   🏛️ ATELIER CINÉMATIQUE V6 — LA MAISON D'AKOULA (SOLAR LUXURY EDITION)
+   ATELIER CINÉMATIQUE V6 — LA MAISON D'AKOULA (SOLAR LUXURY EDITION)
    Direction Artistique Haute Couture & Storytelling Continu :
    1. PALETTE SOLAIRE RAYONNANTE : Sable doré minéral, ivoire solaire, 
       terracotta vibrant, laiton brossé et vert palme profond.
@@ -797,18 +797,18 @@ export default function SolarCinematicLab() {
               if (zoomTelemetryRef.current) {
                 const p = self.progress;
                 let altitude = "500 M";
-                let focal = "24MM WIDE";
+                let focal = "24 MM GRAND ANGLE";
                 let scaleDesc = "ÉCHELLE 1:10000";
 
                 if (p > 0.28 && p <= 0.62) {
                   const altNum = Math.round(500 - (p - 0.28) * (485 / 0.34));
                   altitude = `${altNum} M`;
-                  focal = "50MM STANDARD";
+                  focal = "50 MM STANDARD";
                   scaleDesc = "ÉCHELLE 1:500";
                 } else if (p > 0.62) {
                   const cmNum = Math.max(10, Math.round(1500 - (p - 0.62) * (1490 / 0.38)));
                   altitude = cmNum >= 100 ? `${(cmNum / 100).toFixed(1)} M` : `${cmNum} CM`;
-                  focal = "105MM MACRO 1:1";
+                  focal = "105 MM MACRO";
                   scaleDesc = "ÉCHELLE 1:1";
                 }
                 const label = zoomTelemetryRef.current.querySelector(".telemetry-data");
@@ -1105,11 +1105,7 @@ export default function SolarCinematicLab() {
           className="inline-flex items-center gap-2.5 uppercase tracking-[0.2em] font-medium text-[#5F554E] hover:text-[#C4623C] transition-colors font-syne"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Quitter le Lab</span>
-          <span className="hidden sm:inline-block text-[#C4623C]">·</span>
-          <span className="hidden sm:inline-block text-[10px] text-[#C4623C] font-mono tracking-widest">
-            SOLAR V6
-          </span>
+          <span>Quitter l&apos;atelier</span>
         </Link>
 
         {/* Chapitres Épurés avec Icône Palme */}
@@ -1261,7 +1257,7 @@ export default function SolarCinematicLab() {
             </span>
             <div className="flex items-center gap-3 mt-1.5 text-xs italic tracking-wider text-[#C4623C] font-serif">
               <PalmBranchIcon className="w-6 h-3 text-[#C4623C]" />
-              <span>Scrollez pour traverser le portail de lumière</span>
+              <span>Faites défiler pour traverser le portail de lumière</span>
               <PalmBranchIcon className="w-6 h-3 text-[#C4623C] scale-x-[-1]" />
             </div>
           </div>
@@ -1500,7 +1496,7 @@ export default function SolarCinematicLab() {
 
         {/* Dalle 3 Or Solaire */}
         <div className="slam-slab-3 w-full h-[32%] bg-[#D4A348] will-change-transform flex items-center justify-between px-8 md:px-16 text-[#1C1714] font-syne text-xs md:text-sm uppercase tracking-[0.3em] font-semibold">
-          <span>ESPACE DÉCOUPLÉ &amp; LECTURE SUSPENDUE</span>
+          <span>CHAQUE DEMEURE, SA LUMIÈRE</span>
           <DoublePalmIcon className="w-5 h-5 text-[#1C1714]" />
         </div>
       </section>
@@ -1866,7 +1862,7 @@ export default function SolarCinematicLab() {
           <div className="flex items-center gap-3">
             <PalmTreeIcon className="w-6 h-6 text-white" />
             <span className="font-syne font-bold uppercase tracking-[0.3em] text-xs md:text-sm">
-              RUPTURE 03 · CISALLEMENT DES PERSPECTIVES
+              RUPTURE 03 · CISAILLEMENT DES PERSPECTIVES
             </span>
           </div>
           <span className="font-mono text-xs tracking-widest hidden md:inline">
@@ -2015,7 +2011,7 @@ export default function SolarCinematicLab() {
             <PalmTreeIcon className="w-4 h-4 text-[#ECC36F]" />
             <span>Acte V · Plongée dans la Matière</span>
           </div>
-          <span className="telemetry-data text-stone-300">500 M · 24MM WIDE · ÉCHELLE 1:10000</span>
+          <span className="telemetry-data text-stone-300">500 M · 24 MM GRAND ANGLE · ÉCHELLE 1:10000</span>
         </div>
 
         {/* Palier 1 : Drone Aérien 500m */}
