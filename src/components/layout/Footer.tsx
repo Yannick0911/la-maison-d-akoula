@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/content/site";
 import { properties } from "@/lib/content/properties";
 import { mailtoHref, telHref, waHref } from "@/lib/contact";
+import { DemoFooterLine } from "@/components/layout/DemoNotice";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -106,6 +107,7 @@ export default function Footer() {
 
       <div className="border-t border-ivory/10 px-6 py-6 text-center text-xs text-ivory/50 lg:px-10">
         © {year} {siteConfig.name}. Tous droits réservés.
+        <DemoFooterLine />
       </div>
     </footer>
   );

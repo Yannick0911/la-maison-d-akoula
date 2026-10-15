@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 import PageTransition from "@/components/layout/PageTransition";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import DemoNotice from "@/components/layout/DemoNotice";
 import { siteConfig } from "@/lib/content/site";
 import { isDemo } from "@/lib/site-mode";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
             <main className="flex-1 pb-20 lg:pb-0">{children}</main>
             <Footer />
           </PageTransition>
+          <DemoNotice />
         </SmoothScroll>
       </body>
     </html>
