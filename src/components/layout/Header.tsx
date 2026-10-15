@@ -14,19 +14,19 @@ export default function Header() {
             {siteConfig.shortName}
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-6 xl:flex">
             {siteConfig.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs uppercase tracking-[0.16em] font-medium text-stone-700 transition-colors hover:text-terracotta-deep"
+                className="whitespace-nowrap text-xs uppercase tracking-[0.16em] font-medium text-stone-700 transition-colors hover:text-terracotta-deep"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 ml-auto mr-3 xl:ml-0 xl:mr-0">
             <MagneticButton>
               <Link
                 href="/reservation"
@@ -37,7 +37,7 @@ export default function Header() {
             </MagneticButton>
           </div>
 
-          <details className="group lg:hidden">
+          <details className="group xl:hidden">
             <summary className="list-none cursor-pointer border border-stone-300 px-4 py-2 text-xs uppercase tracking-wider font-medium text-stone-800">
               Menu
             </summary>
