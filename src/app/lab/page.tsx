@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowUpRight, Compass, Sun, Wind } from "lucide-react";
-import RotatingSeal from "@/components/ui/RotatingSeal";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -52,6 +51,8 @@ const CHAPTERS = [
   { id: "V", label: "La Matière" },
   { id: "VI", label: "L'Épilogue" },
 ];
+
+const noopSubscribe = () => () => {};
 
 /* ─── ICÔNES D'ORFÈVRERIE BOTANIQUE : PALMIERS D'ASSINIE ─── */
 const PalmTreeIcon = ({
@@ -188,7 +189,8 @@ export default function SolarCinematicLab() {
   const containerRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const activeChapterRef = useRef<number>(0);
-  const [isClient, setIsClient] = useState(false);
+  // Vrai après hydratation, sans setState dans un effet.
+  const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [activeChapter, setActiveChapter] = useState(0);
   const [soundActive, setSoundActive] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -243,11 +245,6 @@ export default function SolarCinematicLab() {
     }
   }, []);
 
-  // SSR Guard
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   // Preloader solaire
   useEffect(() => {
     if (!isClient) return;
@@ -268,17 +265,9 @@ export default function SolarCinematicLab() {
     return () => clearInterval(interval);
   }, [isClient]);
 
-  // Navigation par Chapitres
-  const sectionRefs = [
-    portalRef,
-    atmosphereRef,
-    galleryPinRef,
-    splitRef,
-    zoomContainerRef,
-    finaleRef,
-  ];
-
+  // Navigation par Chapitres (les refs sont stables : aucune dépendance)
   const scrollToChapter = useCallback((idx: number) => {
+    const sectionRefs = [portalRef, atmosphereRef, galleryPinRef, splitRef, zoomContainerRef, finaleRef];
     const target = sectionRefs[idx]?.current;
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
@@ -1881,7 +1870,7 @@ export default function SolarCinematicLab() {
             </span>
           </div>
           <span className="font-mono text-xs tracking-widest hidden md:inline">
-            // DIPTYQUE EN CONTRE-SCROLL //
+            Diptyque en contre-défilement
           </span>
         </div>
       </section>
