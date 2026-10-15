@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Three.js ne part dans un chunk séparé que s'il est réellement utilisé (règle 40).
 const LagoonWater = dynamic(() => import("./LagoonWater"), { ssr: false });
@@ -14,7 +15,7 @@ function canvasWanted() {
   if (wanted === undefined) {
     const gl = document.createElement("canvas");
     wanted =
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !prefersReducedMotion() &&
       !window.matchMedia("(pointer: coarse)").matches &&
       !!(gl.getContext("webgl2") || gl.getContext("webgl"));
   }

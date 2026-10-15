@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function LagoonWater() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -11,11 +12,8 @@ export default function LagoonWater() {
     if (!container || typeof window === "undefined") return;
 
     // Check prefers-reduced-motion or coarse pointer
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReducedMotion || isTouch) return;
+    if (prefersReducedMotion() || isTouch) return;
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || 500;

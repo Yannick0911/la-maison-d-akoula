@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RotatingSeal from "@/components/ui/RotatingSeal";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function LagoonDepthSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -16,10 +17,7 @@ export default function LagoonDepthSection() {
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

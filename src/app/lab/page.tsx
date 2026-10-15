@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowUpRight, Compass, Sun, Wind } from "lucide-react";
 import RotatingSeal from "@/components/ui/RotatingSeal";
+import { prefersReducedMotion } from "@/lib/motion";
 
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ ATELIER CINÉMATIQUE V6 — LA MAISON D'AKOULA (SOLAR LUXURY EDITION)
@@ -250,14 +251,16 @@ export default function SolarCinematicLab() {
   // Preloader solaire
   useEffect(() => {
     if (!isClient) return;
+    // Mouvement réduit : le préchargeur se termine au premier tick, sans compteur animé.
+    const reduced = prefersReducedMotion();
     let p = 0;
     const interval = setInterval(() => {
-      p += Math.floor(Math.random() * 14) + 8;
+      p += reduced ? 100 : Math.floor(Math.random() * 14) + 8;
       if (p >= 100) {
         p = 100;
         clearInterval(interval);
         setProgress(100);
-        setTimeout(() => setLoading(false), 450);
+        setTimeout(() => setLoading(false), reduced ? 0 : 450);
       } else {
         setProgress(p);
       }
@@ -369,10 +372,7 @@ export default function SolarCinematicLab() {
     if (!isClient || loading) return;
     if (typeof window === "undefined") return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

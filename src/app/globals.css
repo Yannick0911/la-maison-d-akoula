@@ -102,9 +102,18 @@ button, a, input, select, textarea {
   animation: spin-slow 24s linear infinite;
 }
 
+/* Garde de mouvement unique (P6), pendant CSS de src/lib/motion.ts : couvre aussi les
+   animations infinies du lab (styles globaux) et les classes animate-* de Tailwind. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin-slow {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

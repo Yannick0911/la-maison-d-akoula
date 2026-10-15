@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Experience } from "@/lib/content/experiences";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function ExperienceHero({ experience }: { experience: Experience }) {
   const containerRef = useRef<HTMLElement>(null);
@@ -14,10 +15,7 @@ export default function ExperienceHero({ experience }: { experience: Experience 
     if (typeof window === "undefined" || !containerRef.current || !imageRef.current)
       return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

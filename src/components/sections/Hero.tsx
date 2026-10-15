@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/content/site";
 import LagoonCanvas from "@/components/ui/LagoonCanvas";
 import MagneticButton from "@/components/ui/MagneticButton";
 import RotatingSeal from "@/components/ui/RotatingSeal";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -18,10 +19,7 @@ export default function Hero() {
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

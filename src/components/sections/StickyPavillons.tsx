@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { rooms, PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { formatPrice } from "@/lib/currency";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function StickyPavillons() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,10 +16,7 @@ export default function StickyPavillons() {
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

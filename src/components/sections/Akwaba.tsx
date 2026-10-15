@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { akwaba } from "@/lib/content/properties";
 import TextReveal from "@/components/ui/TextReveal";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function Akwaba() {
   const imageWrapRef = useRef<HTMLDivElement>(null);
@@ -13,10 +14,7 @@ export default function Akwaba() {
   useEffect(() => {
     if (typeof window === "undefined" || !imageWrapRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 

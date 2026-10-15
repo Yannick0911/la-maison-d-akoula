@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -16,10 +17,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || !curtainRef.current) return;
+    if (prefersReducedMotion() || !curtainRef.current) return;
 
     const curtain = curtainRef.current;
     const ctx = gsap.context(() => {
