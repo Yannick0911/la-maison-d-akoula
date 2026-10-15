@@ -22,7 +22,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3005"),
   title: {
     default: `${siteConfig.name} — ${siteConfig.positioning}`,
     template: `%s — ${siteConfig.name}`,
@@ -33,7 +33,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.name} — ${siteConfig.positioning}`,
     description: siteConfig.description,
-    images: ["/images/hero-lagune.jpg"],
     locale: "fr_FR",
     type: "website",
   },
