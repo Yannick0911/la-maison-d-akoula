@@ -23,7 +23,7 @@ import { prefersReducedMotion } from "@/lib/motion";
    6. MOUVEMENT GLOBAL : Ombres de palmes ondulantes, brise lagunaire,
       dérive 2.5D continue et moteur 3D Lerp 120 FPS direct GPU.
    7. TYPOGRAPHIES ORIGINALES & ICONOGRAPHIE BOTANIQUE : Police Italiana,
-      Cinzel, Syne et icônes d'orfèvrerie de palmiers d'Assinie.
+      Syne et icônes d'orfèvrerie de palmiers d'Assinie.
    ═══════════════════════════════════════════════════════════════════ */
 
 const PALETTE = {
@@ -1023,16 +1023,11 @@ export default function SolarCinematicLab() {
     >
       {/* ─── IMPORT DES TYPOGRAPHIES ORIGINALES HAUTE COUTURE ─── */}
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Syne:wght@400;600;700;800&family=Cinzel:wght@400;600;700&display=swap');
-
         .font-italiana {
-          font-family: 'Italiana', serif;
-        }
-        .font-cinzel {
-          font-family: 'Cinzel', serif;
+          font-family: var(--font-italiana), serif;
         }
         .font-syne {
-          font-family: 'Syne', sans-serif;
+          font-family: var(--font-syne), sans-serif;
         }
 
         /* ─── OSCILLATION ORGANIQUE DES PALMES & OMBRES SOLAIRES ─── */
