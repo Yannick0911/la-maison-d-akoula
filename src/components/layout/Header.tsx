@@ -5,14 +5,6 @@ import MagneticButton from "@/components/ui/MagneticButton";
 export default function Header() {
   return (
     <>
-      {/* Bannière d'accès direct au Laboratoire */}
-      <div className="bg-[#110e0c] text-[#eacb6e] text-center text-xs py-2 px-4 border-b border-[#2e211b] font-mono tracking-wider flex items-center justify-center gap-3">
-        <span>✨ ATELIER RECHERCHE &amp; EFFETS D&apos;EXCEPTION :</span>
-        <Link href="/lab" className="underline hover:text-white font-bold inline-flex items-center gap-1">
-          Ouvrir le Laboratoire Annoté (/lab) ↗
-        </Link>
-      </div>
-
       <header className="sticky top-0 z-40 border-b border-stone-200/60 bg-[#F4EFEA]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
           <Link
@@ -35,13 +27,6 @@ export default function Header() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3">
-            <Link
-              href="/lab"
-              className="inline-flex items-center justify-center rounded border border-[#004741] bg-[#004741]/10 px-4 py-2 text-xs uppercase tracking-[0.18em] font-bold text-[#004741] transition-colors hover:bg-[#004741] hover:text-[#fbf3d9] font-mono shadow-sm"
-            >
-              ⚡ Lab d&apos;Auteur
-            </Link>
-
             <MagneticButton>
               <Link
                 href="/reservation"
@@ -66,12 +51,6 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/lab"
-                className="mt-2 px-3 py-2 text-sm uppercase tracking-wider font-bold text-[#004741] bg-[#004741]/10 rounded border border-[#004741]/30 font-mono"
-              >
-                ⚡ Lab d&apos;Auteur (/lab)
-              </Link>
             </div>
           </details>
         </div>
