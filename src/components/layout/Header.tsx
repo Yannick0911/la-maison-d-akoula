@@ -19,7 +19,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs uppercase tracking-[0.16em] font-medium text-stone-700 transition-colors hover:text-[#C46849]"
+                className="text-xs uppercase tracking-[0.16em] font-medium text-stone-700 transition-colors hover:text-terracotta-deep"
               >
                 {item.label}
               </Link>
@@ -30,7 +30,7 @@ export default function Header() {
             <MagneticButton>
               <Link
                 href="/reservation"
-                className="inline-flex items-center justify-center bg-[#C46849] px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-[#F4EFEA] transition-colors hover:bg-[#d57858] shadow-sm"
+                className="inline-flex items-center justify-center bg-terracotta-deep px-6 py-2.5 text-xs uppercase tracking-[0.18em] font-medium text-sable transition-colors hover:bg-cocoa shadow-sm"
               >
                 Réserver
               </Link>
@@ -46,7 +46,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-3 py-2 text-sm uppercase tracking-wider font-medium text-stone-800 hover:text-[#C46849]"
+                  className="px-3 py-2 text-sm uppercase tracking-wider font-medium text-stone-800 hover:text-terracotta-deep"
                 >
                   {item.label}
                 </Link>
@@ -60,7 +60,7 @@ export default function Header() {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-[#F4EFEA]/95 backdrop-blur-md p-3 lg:hidden">
         <Link
           href="/reservation"
-          className="flex items-center justify-center min-h-[44px] bg-[#C46849] px-5 py-3 text-center text-xs uppercase tracking-[0.18em] font-semibold text-[#F4EFEA]"
+          className="flex items-center justify-center min-h-[44px] bg-terracotta-deep px-5 py-3 text-center text-xs uppercase tracking-[0.18em] font-semibold text-sable"
         >
           Réserver un pavillon
         </Link>

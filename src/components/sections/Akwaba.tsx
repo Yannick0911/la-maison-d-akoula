@@ -78,7 +78,7 @@ export default function Akwaba() {
 
       {/* Editorial Content with scroll-linked word-by-word reveal */}
       <div className="lg:pl-6">
-        <span className="text-xs uppercase tracking-[0.28em] text-[#C46849] font-medium block mb-4">
+        <span className="text-xs uppercase tracking-[0.28em] text-terracotta-deep font-medium block mb-4">
           {akwaba.title}
         </span>
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 leading-tight mb-8">
@@ -97,12 +97,12 @@ export default function Akwaba() {
             <p className="font-serif italic text-xl text-stone-900">
               {akwaba.signatureName}
             </p>
-            <p className="text-xs uppercase tracking-widest text-stone-400 mt-1">
+            <p className="text-xs uppercase tracking-widest text-stone-600 mt-1">
               {akwaba.signatureRole}
             </p>
           </div>
           <div className="text-right">
-            <span className="font-serif italic text-sm text-[#C46849]">
+            <span className="font-serif italic text-sm text-terracotta-deep">
               Assinie-Mafia, Côte d&apos;Ivoire
             </span>
           </div>

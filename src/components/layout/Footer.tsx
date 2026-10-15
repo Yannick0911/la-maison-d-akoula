@@ -42,7 +42,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/50">
+          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/80">
             Le Groupe Akoula
           </p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/50">
+          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/80">
             Explorer
           </p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
@@ -75,7 +75,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/50">
+          <p className="text-sm font-semibold uppercase tracking-wide text-ivory/80">
             Contact
           </p>
           <ul className="mt-4 space-y-2 text-sm text-ivory/80">
@@ -105,7 +105,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10 px-6 py-6 text-center text-xs text-ivory/50 lg:px-10">
+      <div className="border-t border-ivory/10 px-6 py-6 text-center text-xs text-ivory/80 lg:px-10">
         © {year} {siteConfig.name}. Tous droits réservés.
         <DemoFooterLine />
       </div>

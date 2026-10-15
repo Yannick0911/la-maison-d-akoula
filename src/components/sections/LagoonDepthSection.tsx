@@ -69,7 +69,7 @@ export default function LagoonDepthSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Editorial & Storytelling */}
           <div className="lg:col-span-6 z-20">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C46849]/30 bg-[#F4EFEA] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C46849]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#C46849]/30 bg-[#F4EFEA] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
               Palace d&apos;exception • Assinie
             </span>
 
@@ -105,7 +105,7 @@ export default function LagoonDepthSection() {
 
               <Link
                 href="/galerie"
-                className="text-xs uppercase tracking-[0.18em] font-semibold text-[#004741] hover:text-[#C46849] transition-colors underline underline-offset-8"
+                className="text-xs uppercase tracking-[0.18em] font-semibold text-[#004741] hover:text-terracotta-deep transition-colors underline underline-offset-8"
               >
                 Explorer la galerie
               </Link>

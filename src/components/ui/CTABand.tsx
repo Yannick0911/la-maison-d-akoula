@@ -29,7 +29,7 @@ export default function CTABand({
           <MagneticButton>
             <Link
               href={ctaHref}
-              className="inline-flex items-center justify-center px-9 py-4 bg-[#C46849] hover:bg-[#d57858] text-[#F4EFEA] transition-colors rounded-none text-xs uppercase tracking-[0.22em] font-medium shadow-xl"
+              className="inline-flex items-center justify-center px-9 py-4 bg-terracotta-deep hover:bg-cocoa text-sable transition-colors rounded-none text-xs uppercase tracking-[0.22em] font-medium shadow-xl"
             >
               {ctaLabel}
             </Link>

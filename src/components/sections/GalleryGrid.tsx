@@ -37,7 +37,7 @@ export default function GalleryGrid() {
             onClick={() => setActive(category.value)}
             className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
               active === category.value
-                ? "bg-terracotta text-ivory"
+                ? "bg-terracotta-deep text-ivory"
                 : "bg-ivory text-ink/70 hover:bg-sable-deep/60"
             }`}
           >

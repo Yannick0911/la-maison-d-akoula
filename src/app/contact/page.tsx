@@ -27,22 +27,22 @@ export default function ContactPage() {
       <div className="mt-14 grid gap-12 lg:grid-cols-2">
         <div className="space-y-8">
           <div className="rounded-2xl border border-ink/10 bg-ivory p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
               Adresse
             </p>
             <p className="mt-2 text-ink/80">{siteConfig.contact.address}</p>
           </div>
           {channels.map((channel) => (
             <div key={channel.label} className="rounded-2xl border border-ink/10 bg-ivory p-6">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
                 {channel.label}
               </p>
               {channel.href ? (
-                <a href={channel.href} className="mt-2 block text-ink/80 hover:text-terracotta">
+                <a href={channel.href} className="mt-2 block text-ink/80 hover:text-terracotta-deep">
                   {channel.text}
                 </a>
               ) : (
-                <p className="mt-2 text-ink/60">En version finale, ce canal sera relié à l&apos;équipe.</p>
+                <p className="mt-2 text-ink/70">En version finale, ce canal sera relié à l&apos;équipe.</p>
               )}
             </div>
           ))}
@@ -106,7 +106,7 @@ export default function ContactPage() {
           </div>
           <button
             type="submit"
-            className="w-full rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+            className="w-full rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
           >
             Envoyer le message
           </button>

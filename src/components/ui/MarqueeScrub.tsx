@@ -79,7 +79,7 @@ export default function MarqueeScrub({
         {duplicated.map((item, idx) => (
           <span
             key={idx}
-            className="flex items-center gap-12 text-sm tracking-[0.25em] uppercase text-stone-500 font-medium"
+            className="flex items-center gap-12 text-sm tracking-[0.25em] uppercase text-stone-600 font-medium"
           >
             <span>{item}</span>
             <span className="w-1.5 h-1.5 rounded-full bg-[#C46849]" />

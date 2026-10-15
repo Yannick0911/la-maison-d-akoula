@@ -14,6 +14,8 @@
   --color-ink: #211d1a;
   --color-ivory: #fbf8f4;
   --color-gold: #eacb6e;
+  /* Or lisible sur fond clair (texte, ≥ 4,5:1 sur blanc et sable) */
+  --color-gold-deep: #8a6420;
 }
 
 @theme inline {
@@ -30,6 +32,7 @@
   --color-ink: var(--color-ink);
   --color-ivory: var(--color-ivory);
   --color-gold: var(--color-gold);
+  --color-gold-deep: var(--color-gold-deep);
   --font-display: var(--font-fraunces);
   --font-serif: var(--font-fraunces);
   --font-sans: var(--font-manrope);

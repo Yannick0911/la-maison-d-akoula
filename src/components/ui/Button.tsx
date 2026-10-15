@@ -5,7 +5,7 @@ type Variant = "primary" | "ghost";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    "bg-terracotta text-ivory hover:bg-terracotta-deep",
+    "bg-terracotta-deep text-ivory hover:bg-cocoa",
   ghost:
     "border border-azur text-azur hover:bg-azur hover:text-ivory",
 };

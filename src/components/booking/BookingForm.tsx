@@ -72,7 +72,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center justify-center rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-ink"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
             >
               Rouvrir WhatsApp
             </a>
@@ -86,7 +86,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
             </p>
           </>
         )}
-        <p className="mt-4 text-sm text-ink/60">
+        <p className="mt-4 text-sm text-ink/70">
           Le règlement se fait avec notre équipe, aucun paiement n&apos;est prélevé sur ce site.
         </p>
       </div>
@@ -95,10 +95,10 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
 
   return (
     <div className="rounded-2xl border border-ink/10 bg-ivory p-8 sm:p-10">
-      <ol className="mb-8 flex gap-4 text-sm font-medium text-ink/40">
-        <li className={step >= 1 ? "text-terracotta" : undefined}>1. Séjour</li>
-        <li className={step >= 2 ? "text-terracotta" : undefined}>2. Estimation</li>
-        <li className={step >= 3 ? "text-terracotta" : undefined}>3. Coordonnées</li>
+      <ol className="mb-8 flex gap-4 text-sm font-medium text-ink/70">
+        <li className={step >= 1 ? "text-terracotta-deep" : undefined}>1. Séjour</li>
+        <li className={step >= 2 ? "text-terracotta-deep" : undefined}>2. Estimation</li>
+        <li className={step >= 3 ? "text-terracotta-deep" : undefined}>3. Coordonnées</li>
       </ol>
 
       {step === 1 && (
@@ -172,7 +172,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
 
           <button
             type="submit"
-            className="w-full rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+            className="w-full rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
           >
             Continuer
           </button>
@@ -187,14 +187,14 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
           </div>
 
           <div className="rounded-xl bg-sable p-6">
-            <p className="text-sm text-ink/60">
+            <p className="text-sm text-ink/70">
               {room.name} · {nights} nuit{nights > 1 ? "s" : ""} · {guests} voyageur
               {guests > 1 ? "s" : ""}
             </p>
-            <p className="mt-2 font-display text-3xl text-terracotta">
+            <p className="mt-2 font-display text-3xl text-terracotta-deep">
               {estimate}
             </p>
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               Fourchette estimée selon pavillon (brief client) — tarif exact à confirmer par notre équipe.
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="flex-1 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+              className="flex-1 rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
             >
               Continuer
             </button>
@@ -272,7 +272,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+              className="flex-1 rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
             >
               Préparer ma demande WhatsApp
             </button>

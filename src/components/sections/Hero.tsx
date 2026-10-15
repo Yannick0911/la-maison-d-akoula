@@ -113,7 +113,7 @@ export default function Hero() {
           <MagneticButton className="hero-cta">
             <Link
               href="/reservation"
-              className="inline-flex items-center justify-center px-9 py-4 bg-[#C46849] text-[#F4EFEA] hover:bg-[#d57858] transition-colors text-xs uppercase tracking-[0.22em] font-medium shadow-lg"
+              className="inline-flex items-center justify-center px-9 py-4 bg-terracotta-deep text-sable hover:bg-cocoa transition-colors text-xs uppercase tracking-[0.22em] font-medium shadow-lg"
             >
               Réserver votre séjour
             </Link>

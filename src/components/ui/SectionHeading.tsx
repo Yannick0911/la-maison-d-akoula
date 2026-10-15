@@ -14,7 +14,7 @@ export default function SectionHeading({
   return (
     <div className={align === "center" ? "text-center" : "text-left"}>
       {eyebrow && (
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-terracotta">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
           {eyebrow}
         </p>
       )}

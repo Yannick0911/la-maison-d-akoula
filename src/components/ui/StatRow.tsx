@@ -66,7 +66,7 @@ export default function StatRow({
           >
             {item.value}
           </p>
-          <p className="mt-2 text-xs uppercase tracking-widest text-stone-500 font-medium">
+          <p className="mt-2 text-xs uppercase tracking-widest text-stone-600 font-medium">
             {item.label}
           </p>
         </div>

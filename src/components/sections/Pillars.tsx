@@ -22,7 +22,7 @@ export default function Pillars() {
                 width="24"
                 height="24"
                 viewBox="0 0 24 24"
-                className="mt-0.5 shrink-0 text-terracotta"
+                className="mt-0.5 shrink-0 text-terracotta-deep"
               >
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.5" fill="none" />
                 <path d="M8 12.5l2.5 2.5L16 9" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />

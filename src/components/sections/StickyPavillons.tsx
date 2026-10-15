@@ -51,7 +51,7 @@ export default function StickyPavillons() {
       aria-label="Pavillons & Suites d'exception"
     >
       <div className="mx-auto max-w-7xl mb-16 text-center">
-        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C46849]">
+        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-terracotta-deep">
           Demeures Singulières
         </span>
         <h2 className="mt-3 font-display text-4xl sm:text-5xl text-[#211D1A]">
@@ -116,7 +116,7 @@ export default function StickyPavillons() {
                 {/* Pricing & CTA */}
                 <div className="pt-4 border-t border-[#211D1A]/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#211D1A]/60 block">
+                    <span className="text-[11px] uppercase tracking-wider text-ink/70 block">
                       Tarif estimé / nuit, selon pavillon
                     </span>
                     <span className="font-serif text-xl sm:text-2xl font-bold text-[#C46849]">
@@ -127,7 +127,7 @@ export default function StickyPavillons() {
                   <MagneticButton>
                     <Link
                       href={`/reservation?room=${room.slug}`}
-                      className="inline-flex items-center justify-center bg-[#C46849] px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-white hover:bg-[#a8503a] transition-colors shadow-sm"
+                      className="inline-flex items-center justify-center bg-terracotta-deep px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-sable hover:bg-cocoa transition-colors shadow-sm"
                     >
                       Réserver
                     </Link>

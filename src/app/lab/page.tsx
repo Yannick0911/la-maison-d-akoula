@@ -142,7 +142,7 @@ const PalmBranchIcon = ({ className = "w-12 h-4" }: { className?: string }) => (
 
 const PalmSeal = ({
   size = 64,
-  className = "text-[#C4623C]",
+  className = "text-terracotta-deep",
 }: {
   size?: number;
   className?: string;
@@ -1102,28 +1102,28 @@ export default function SolarCinematicLab() {
       <div className="sticky top-0 z-[80] border-b border-[#E6DDD0] bg-[#FAF7F2]/90 backdrop-blur-md px-6 md:px-14 py-3 flex items-center justify-between text-xs text-[#1C1714]">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 uppercase tracking-[0.2em] font-medium text-[#5F554E] hover:text-[#C4623C] transition-colors font-syne"
+          className="inline-flex items-center gap-2.5 uppercase tracking-[0.2em] font-medium text-[#5F554E] hover:text-terracotta-deep transition-colors font-syne"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Quitter l&apos;atelier</span>
         </Link>
 
         {/* Chapitres Épurés avec Icône Palme */}
-        <div className="hidden lg:flex items-center gap-6 text-[10px] font-mono tracking-[0.2em] text-[#7A6C62]">
+        <div className="hidden lg:flex items-center gap-6 text-[11px] font-mono tracking-[0.2em] text-[#7A6C62]">
           {CHAPTERS.map((chap, idx) => (
             <button
               key={chap.id}
               onClick={() => scrollToChapter(idx)}
               className={`inline-flex items-center gap-1.5 transition-all duration-300 cursor-pointer ${
                 activeChapter === idx
-                  ? "text-[#C4623C] font-bold scale-105"
+                  ? "text-terracotta-deep font-bold scale-105"
                   : "hover:text-[#1C1714]"
               }`}
             >
               <span className="opacity-50 font-sans">{chap.id}</span>
               <span>{chap.label}</span>
               {activeChapter === idx && (
-                <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" strokeWidth={1.5} />
+                <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" strokeWidth={1.5} />
               )}
             </button>
           ))}
@@ -1132,7 +1132,7 @@ export default function SolarCinematicLab() {
         {/* Ambiance Lagunaire Solaire */}
         <button
           onClick={toggleSound}
-          className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-mono text-[#5F554E] hover:text-[#C4623C] transition-colors cursor-pointer group"
+          className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] font-mono text-[#5F554E] hover:text-terracotta-deep transition-colors cursor-pointer group"
           title="Murmure de houle lagunaire et brise d'Assinie"
         >
           <div className="flex items-end gap-[2px] h-3 w-4">
@@ -1140,7 +1140,7 @@ export default function SolarCinematicLab() {
             <span className={`w-[2px] bg-[#C4623C] transition-all ${soundActive ? "h-2.5 animate-pulse" : "h-1.5"}`} />
             <span className={`w-[2px] bg-[#C4623C] transition-all ${soundActive ? "h-3.5 animate-pulse" : "h-2"}`} />
           </div>
-          <span className="hidden sm:inline group-hover:text-[#C4623C]">
+          <span className="hidden sm:inline group-hover:text-terracotta-deep">
             {soundActive ? "Alizés Actifs" : "Alizés Silencieux"}
           </span>
         </button>
@@ -1175,11 +1175,11 @@ export default function SolarCinematicLab() {
         />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10 text-[#1C1714]">
-          <PalmSeal size={72} className="text-[#C4623C] mb-4" />
+          <PalmSeal size={72} className="text-terracotta-deep mb-4" />
           <span className="text-[11px] tracking-[0.45em] uppercase text-[#7A6C62] font-syne mb-2">
             La Maison d&apos;Akoula
           </span>
-          <div className="text-8xl md:text-9xl font-normal tracking-tight tabular-nums mb-4 font-italiana text-[#C4623C]">
+          <div className="text-8xl md:text-9xl font-normal tracking-tight tabular-nums mb-4 font-italiana text-terracotta-deep">
             {progress.toString().padStart(2, "0")}
           </div>
           <div className="w-24 h-px bg-[#E6DDD0] mb-4" />
@@ -1233,7 +1233,7 @@ export default function SolarCinematicLab() {
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-24 md:pb-28 px-6 text-center z-20 pointer-events-none text-[#FAF7F2]">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/40 backdrop-blur-md border border-[#D4A348]/40 mb-3">
               <PalmTreeIcon className="w-3.5 h-3.5 text-[#ECC36F]" />
-              <span className="text-[10px] tracking-[0.35em] uppercase text-[#ECC36F] font-mono">
+              <span className="text-[11px] tracking-[0.35em] uppercase text-[#ECC36F] font-mono">
                 Acte I · Le Passage du Seuil
               </span>
             </div>
@@ -1251,14 +1251,14 @@ export default function SolarCinematicLab() {
         <div className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 pointer-events-none text-[#1C1714]">
           <div ref={portalEmblemRef} className="mb-6 md:mb-10 flex flex-col items-center text-center">
             {/* Sceau Botanique Palmier Solaire */}
-            <PalmSeal size={52} className="text-[#C4623C] mb-3" />
+            <PalmSeal size={52} className="text-terracotta-deep mb-3" />
             <span className="text-[11px] md:text-[12px] tracking-[0.45em] uppercase text-[#7A6C62] font-syne font-semibold">
               Le Palace d&apos;Assinie-Mafia
             </span>
-            <div className="flex items-center gap-3 mt-1.5 text-xs italic tracking-wider text-[#C4623C] font-serif">
-              <PalmBranchIcon className="w-6 h-3 text-[#C4623C]" />
+            <div className="flex items-center gap-3 mt-1.5 text-xs italic tracking-wider text-terracotta-deep font-serif">
+              <PalmBranchIcon className="w-6 h-3 text-terracotta-deep" />
               <span>Faites défiler pour traverser le portail de lumière</span>
-              <PalmBranchIcon className="w-6 h-3 text-[#C4623C] scale-x-[-1]" />
+              <PalmBranchIcon className="w-6 h-3 text-terracotta-deep scale-x-[-1]" />
             </div>
           </div>
 
@@ -1274,7 +1274,7 @@ export default function SolarCinematicLab() {
             </span>
 
             {/* O — HUBLOT DE LUMIÈRE DU VOYAGE */}
-            <span className="portal-char char-center-o relative inline-flex items-center justify-center text-[19vw] md:text-[16vw] font-normal leading-none tracking-tight text-[#C4623C]">
+            <span className="portal-char char-center-o relative inline-flex items-center justify-center text-[19vw] md:text-[16vw] font-normal leading-none tracking-tight text-terracotta-deep">
               O
               <span className="absolute w-[32%] h-[46%] rounded-full border-2 border-[#D4A348] pointer-events-none" />
               <PalmTreeIcon className="absolute w-[18%] h-[18%] text-[#D4A348] pointer-events-none" />
@@ -1357,13 +1357,13 @@ export default function SolarCinematicLab() {
 
         {/* Titre éditorial flottant */}
         <div className="max-w-4xl mb-20 lg:ml-16 relative z-20">
-          <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase text-[#C4623C] font-syne font-semibold mb-3">
-            <PalmTreeIcon className="w-3.5 h-3.5 text-[#C4623C]" />
+          <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase text-terracotta-deep font-syne font-semibold mb-3">
+            <PalmTreeIcon className="w-3.5 h-3.5 text-terracotta-deep" />
             <span>Acte II · La Terre Sauvage</span>
           </div>
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-normal font-italiana leading-[1.08] text-[#1C1714]">
             Quand les éléments dictent{" "}
-            <span className="italic text-[#C4623C]">l&apos;architecture</span>.
+            <span className="italic text-terracotta-deep">l&apos;architecture</span>.
           </h2>
         </div>
 
@@ -1383,8 +1383,8 @@ export default function SolarCinematicLab() {
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 bg-[#FAF7F2]/95 backdrop-blur-md p-3.5 text-[11px] text-[#1C1714] font-syne uppercase tracking-[0.2em] flex justify-between border border-[#E6DDD0]">
-              <span className="text-[#C4623C] font-semibold flex items-center gap-1.5">
-                <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" />
+              <span className="text-terracotta-deep font-semibold flex items-center gap-1.5">
+                <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" />
                 I · La Canopée Émeraude
               </span>
               <span className="text-[#7A6C62]">Forêt Indigène</span>
@@ -1405,8 +1405,8 @@ export default function SolarCinematicLab() {
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 bg-[#FAF7F2]/95 backdrop-blur-md p-3.5 text-[11px] text-[#1C1714] font-syne uppercase tracking-[0.2em] flex justify-between border border-[#E6DDD0]">
-              <span className="text-[#C4623C] font-semibold flex items-center gap-1.5">
-                <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" />
+              <span className="text-terracotta-deep font-semibold flex items-center gap-1.5">
+                <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" />
                 II · L&apos;Onde Miroir
               </span>
               <span className="text-[#7A6C62]">Eau Douce Sans Ride</span>
@@ -1427,8 +1427,8 @@ export default function SolarCinematicLab() {
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 bg-[#FAF7F2]/95 backdrop-blur-md p-3.5 text-[11px] text-[#1C1714] font-syne uppercase tracking-[0.2em] flex justify-between border border-[#E6DDD0]">
-              <span className="text-[#C4623C] font-semibold flex items-center gap-1.5">
-                <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" />
+              <span className="text-terracotta-deep font-semibold flex items-center gap-1.5">
+                <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" />
                 III · La Table du Crépuscule
               </span>
               <span className="text-[#7A6C62]">Terre Cuite &amp; Ambre</span>
@@ -1449,8 +1449,8 @@ export default function SolarCinematicLab() {
               className="object-cover"
             />
             <div className="absolute bottom-4 left-4 right-4 bg-[#FAF7F2]/95 backdrop-blur-md p-3.5 text-[11px] text-[#1C1714] font-syne uppercase tracking-[0.2em] flex justify-between border border-[#E6DDD0]">
-              <span className="text-[#C4623C] font-semibold flex items-center gap-1.5">
-                <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" />
+              <span className="text-terracotta-deep font-semibold flex items-center gap-1.5">
+                <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" />
                 IV · L&apos;Enracinement
               </span>
               <span className="text-[#7A6C62]">Teck Massif Fumé</span>
@@ -1463,7 +1463,7 @@ export default function SolarCinematicLab() {
             className="absolute left-[5%] md:left-[8%] top-[38%] z-40 max-w-sm pointer-events-none will-change-transform"
           >
             <div className="bg-[#FAF7F2]/95 backdrop-blur-md p-6 border-l-4 border-[#C4623C] shadow-xl border border-[#E6DDD0]">
-              <PalmBranchIcon className="w-8 h-3 text-[#C4623C] mb-2" />
+              <PalmBranchIcon className="w-8 h-3 text-terracotta-deep mb-2" />
               <p className="font-serif italic text-xl md:text-2xl text-[#1C1714] leading-snug">
                 « L&apos;architecture ne s&apos;impose pas à Assinie. Elle écoute la lagune et s&apos;incline. »
               </p>
@@ -1512,10 +1512,10 @@ export default function SolarCinematicLab() {
         {/* En-tête de déambulation aéré */}
         <div className="absolute top-8 inset-x-8 md:inset-x-14 z-30 flex items-center justify-between pb-4 border-b border-[#E0D5C5]">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-[#5F554E] font-syne font-semibold">
-            <PalmTreeIcon className="w-4 h-4 text-[#C4623C]" />
+            <PalmTreeIcon className="w-4 h-4 text-terracotta-deep" />
             <span>Acte III · Déambulation des Demeures</span>
           </div>
-          <span className="text-[10px] font-mono uppercase text-[#C4623C] tracking-[0.25em] bg-white/70 px-3 py-1 rounded-full border border-[#E0D5C5]">
+          <span className="text-[11px] font-mono uppercase text-terracotta-deep tracking-[0.25em] bg-white/70 px-3 py-1 rounded-full border border-[#E0D5C5]">
             4 Pavillons &amp; le Beach Club
           </span>
         </div>
@@ -1526,8 +1526,8 @@ export default function SolarCinematicLab() {
         >
           {/* Entrée monumentale de la galerie */}
           <div className="flex-shrink-0 w-[80vw] md:w-[38vw] flex flex-col justify-center relative z-20 pl-4">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-[#C4623C] mb-4 font-syne font-semibold">
-              <PalmBranchIcon className="w-6 h-3 text-[#C4623C]" />
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] text-terracotta-deep mb-4 font-syne font-semibold">
+              <PalmBranchIcon className="w-6 h-3 text-terracotta-deep" />
               <span>Collection Privée</span>
             </div>
             <div className="text-5xl md:text-7xl lg:text-8xl font-normal font-italiana leading-[0.95] mb-6 text-[#1C1714]">
@@ -1539,7 +1539,7 @@ export default function SolarCinematicLab() {
             </p>
             <div className="mt-8 text-xs tracking-[0.3em] uppercase text-[#7A6C62] font-syne flex items-center gap-3">
               <span>Déambulation latérale</span>
-              <span className="text-[#C4623C] font-bold">——→</span>
+              <span className="text-terracotta-deep font-bold">——→</span>
             </div>
           </div>
 
@@ -1562,14 +1562,14 @@ export default function SolarCinematicLab() {
                   LAGUNE
                 </span>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.3em] text-[#C4623C] uppercase hidden md:inline">
+              <span className="text-[11px] font-mono tracking-[0.3em] text-terracotta-deep uppercase hidden md:inline">
                 01 · SUR PILOTIS
               </span>
             </div>
 
             <div className="relative w-full flex items-center justify-center">
               {/* Pastille Coordonnées 3D Flottante */}
-              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#C4623C]/50 text-[10px] font-mono uppercase tracking-[0.25em] text-[#C4623C] shadow-lg pointer-events-none will-change-transform">
+              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#C4623C]/50 text-[11px] font-mono uppercase tracking-[0.25em] text-terracotta-deep shadow-lg pointer-events-none will-change-transform">
                 05° 12′ N · 03° 17′ W · VUE LAGUNE
               </div>
 
@@ -1587,8 +1587,8 @@ export default function SolarCinematicLab() {
               {/* Cartouche Éditorial Découplé */}
               <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#C4623C] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
-                  <span className="text-[#C4623C] font-italiana text-2xl">Planche I</span>
-                  <span className="text-[10px] tracking-[0.2em]">180 m² · Sur Pilotis</span>
+                  <span className="text-terracotta-deep font-italiana text-2xl">Planche I</span>
+                  <span className="text-[11px] tracking-[0.2em]">180 m² · Sur Pilotis</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-italiana text-[#1C1714] mb-2">Pavillon Lagune</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
@@ -1596,7 +1596,7 @@ export default function SolarCinematicLab() {
                 </p>
                 <Link
                   href="/reservation?room=pavillon-lagune"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-[#C4623C] hover:text-[#1C1714] transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-terracotta-deep hover:text-[#1C1714] transition-colors font-semibold"
                 >
                   <span>Explorer la Demeure</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1624,13 +1624,13 @@ export default function SolarCinematicLab() {
                   PRESTIGE
                 </span>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.3em] text-[#D4A348] uppercase hidden md:inline">
+              <span className="text-[11px] font-mono tracking-[0.3em] text-gold-deep uppercase hidden md:inline">
                 02 · CANOPÉE
               </span>
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              <div className="gallery-drift-chip absolute z-30 top-4 left-2 md:left-4 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#D4A348]/60 text-[10px] font-mono uppercase tracking-[0.25em] text-[#D4A348] shadow-lg pointer-events-none will-change-transform">
+              <div className="gallery-drift-chip absolute z-30 top-4 left-2 md:left-4 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#D4A348]/60 text-[11px] font-mono uppercase tracking-[0.25em] text-gold-deep shadow-lg pointer-events-none will-change-transform">
                 CANOPÉE &amp; LIN BRUT · 220 M²
               </div>
 
@@ -1646,8 +1646,8 @@ export default function SolarCinematicLab() {
 
               <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[58%] -bottom-4 md:bottom-4 left-0 md:-left-4 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#D4A348] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
-                  <span className="text-[#D4A348] font-italiana text-2xl">Planche II</span>
-                  <span className="text-[10px] tracking-[0.2em]">220 m² · Vue Canopée</span>
+                  <span className="text-gold-deep font-italiana text-2xl">Planche II</span>
+                  <span className="text-[11px] tracking-[0.2em]">220 m² · Vue Canopée</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-italiana text-[#1C1714] mb-2">Suite Prestige</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
@@ -1655,7 +1655,7 @@ export default function SolarCinematicLab() {
                 </p>
                 <Link
                   href="/reservation?room=suite-prestige"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-[#D4A348] hover:text-[#1C1714] transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-gold-deep hover:text-[#1C1714] transition-colors font-semibold"
                 >
                   <span>Explorer la Suite</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1682,13 +1682,13 @@ export default function SolarCinematicLab() {
                   OCÉAN
                 </span>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.3em] text-[#1E3F38] uppercase hidden md:inline">
+              <span className="text-[11px] font-mono tracking-[0.3em] text-[#1E3F38] uppercase hidden md:inline">
                 03 · FRONT DE MER
               </span>
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#1E3F38]/50 text-[10px] font-mono uppercase tracking-[0.25em] text-[#1E3F38] shadow-lg pointer-events-none will-change-transform">
+              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#1E3F38]/50 text-[11px] font-mono uppercase tracking-[0.25em] text-[#1E3F38] shadow-lg pointer-events-none will-change-transform">
                 RESSAC ATLANTIQUE · FRONT DE MER
               </div>
 
@@ -1705,7 +1705,7 @@ export default function SolarCinematicLab() {
               <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[48%] -bottom-4 md:bottom-2 right-0 md:right-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#1E3F38] border-[#D8CEBE] p-6 md:p-8 shadow-xl rotate-1 will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
                   <span className="text-[#1E3F38] font-italiana text-2xl">Planche III</span>
-                  <span className="text-[10px] tracking-[0.2em]">195 m² · Front de Mer</span>
+                  <span className="text-[11px] tracking-[0.2em]">195 m² · Front de Mer</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-italiana text-[#1C1714] mb-2">Suite Océan</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
@@ -1729,7 +1729,7 @@ export default function SolarCinematicLab() {
           >
             <div className="floating-demeure-typo float-word-2 w-full flex items-center justify-between px-8 mb-4 z-0 pointer-events-none select-none">
               <div className="flex items-center gap-3">
-                <PalmSeal size={40} className="text-[#C4623C]" />
+                <PalmSeal size={40} className="text-terracotta-deep" />
                 <span
                   className="text-[9vw] md:text-[10vw] font-italiana font-normal tracking-[0.25em] leading-none"
                   style={{
@@ -1740,13 +1740,13 @@ export default function SolarCinematicLab() {
                   AKOULA
                 </span>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.3em] text-[#C4623C] uppercase hidden md:inline">
+              <span className="text-[11px] font-mono tracking-[0.3em] text-terracotta-deep uppercase hidden md:inline">
                 04 · JOYAU ROYAL
               </span>
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              <div className="gallery-drift-chip absolute z-30 top-4 left-4 md:left-8 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#C4623C]/50 text-[10px] font-mono uppercase tracking-[0.25em] text-[#C4623C] shadow-lg pointer-events-none will-change-transform">
+              <div className="gallery-drift-chip absolute z-30 top-4 left-4 md:left-8 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#C4623C]/50 text-[11px] font-mono uppercase tracking-[0.25em] text-terracotta-deep shadow-lg pointer-events-none will-change-transform">
                 RÉSIDENCE ROYALE · PATIO D&apos;EAU
               </div>
 
@@ -1762,8 +1762,8 @@ export default function SolarCinematicLab() {
 
               <div className="gallery-drift-text absolute z-20 w-[80%] md:w-[48%] -bottom-4 md:bottom-4 left-0 md:left-2 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#C4623C] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
-                  <span className="text-[#C4623C] font-italiana text-2xl">Planche IV — Le Joyau</span>
-                  <span className="text-[10px] tracking-[0.2em]">450 m² · Piscine Privée</span>
+                  <span className="text-terracotta-deep font-italiana text-2xl">Planche IV — Le Joyau</span>
+                  <span className="text-[11px] tracking-[0.2em]">450 m² · Piscine Privée</span>
                 </div>
                 <h3 className="text-3xl md:text-4xl font-italiana text-[#1C1714] mb-2">Villa Akoula</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
@@ -1771,7 +1771,7 @@ export default function SolarCinematicLab() {
                 </p>
                 <Link
                   href="/reservation?room=villa-akoula"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-[#C4623C] hover:text-[#1C1714] transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-terracotta-deep hover:text-[#1C1714] transition-colors font-semibold"
                 >
                   <span>Explorer la Villa</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1798,13 +1798,13 @@ export default function SolarCinematicLab() {
                   SABLE
                 </span>
               </div>
-              <span className="text-[10px] font-mono tracking-[0.3em] text-[#D4A348] uppercase hidden md:inline">
+              <span className="text-[11px] font-mono tracking-[0.3em] text-gold-deep uppercase hidden md:inline">
                 05 · BEACH CLUB
               </span>
             </div>
 
             <div className="relative w-full flex items-center justify-center">
-              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#D4A348]/50 text-[10px] font-mono uppercase tracking-[0.25em] text-[#D4A348] shadow-lg pointer-events-none will-change-transform">
+              <div className="gallery-drift-chip absolute z-30 top-2 left-4 md:left-6 px-3.5 py-1.5 bg-[#FAF7F2]/95 backdrop-blur-md border border-[#D4A348]/50 text-[11px] font-mono uppercase tracking-[0.25em] text-gold-deep shadow-lg pointer-events-none will-change-transform">
                 PLAGE PRIVÉE · ALIZÉS
               </div>
 
@@ -1820,8 +1820,8 @@ export default function SolarCinematicLab() {
 
               <div className="gallery-drift-text absolute z-20 w-[78%] md:w-[44%] -bottom-4 md:bottom-2 right-0 md:right-4 bg-white/95 backdrop-blur-xl border-l-4 border-l-[#D4A348] border-[#D8CEBE] p-6 md:p-8 shadow-xl will-change-transform">
                 <div className="flex justify-between items-center text-xs font-syne uppercase text-[#7A6C62] border-b border-[#E6DDD0] pb-3 mb-3">
-                  <span className="text-[#D4A348] font-italiana text-2xl">Planche V</span>
-                  <span className="text-[10px] tracking-[0.2em]">Domaine Sable</span>
+                  <span className="text-gold-deep font-italiana text-2xl">Planche V</span>
+                  <span className="text-[11px] tracking-[0.2em]">Domaine Sable</span>
                 </div>
                 <h3 className="text-2xl md:text-3xl font-italiana text-[#1C1714] mb-2">Le Beach Club</h3>
                 <p className="text-xs md:text-sm text-[#5F554E] font-light leading-relaxed mb-4">
@@ -1829,7 +1829,7 @@ export default function SolarCinematicLab() {
                 </p>
                 <Link
                   href="/beach-club"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-[#D4A348] hover:text-[#1C1714] transition-colors font-semibold"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-syne text-gold-deep hover:text-[#1C1714] transition-colors font-semibold"
                 >
                   <span>Explorer le Club</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1840,7 +1840,7 @@ export default function SolarCinematicLab() {
 
           {/* Fin d'exposition */}
           <div className="flex-shrink-0 w-[30vw] flex flex-col justify-center text-[#7A6C62] font-mono text-xs uppercase tracking-[0.25em]">
-            <DoublePalmIcon className="w-6 h-6 text-[#C4623C] mb-2" />
+            <DoublePalmIcon className="w-6 h-6 text-terracotta-deep mb-2" />
             <span>Fin de la collection</span>
             <div className="w-12 h-px bg-[#D8CEBE] mt-2" />
           </div>
@@ -1890,8 +1890,8 @@ export default function SolarCinematicLab() {
           </span>
         </div>
 
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 text-[10px] tracking-[0.35em] uppercase text-[#7A6C62] font-syne font-semibold bg-white/70 px-4 py-1.5 rounded-full border border-[#D8CEBE]">
-          <PalmTreeIcon className="w-3.5 h-3.5 text-[#C4623C]" />
+        <div className="absolute top-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 text-[11px] tracking-[0.35em] uppercase text-[#7A6C62] font-syne font-semibold bg-white/70 px-4 py-1.5 rounded-full border border-[#D8CEBE]">
+          <PalmTreeIcon className="w-3.5 h-3.5 text-terracotta-deep" />
           <span>Acte IV · Diptyque Opposé</span>
         </div>
 
@@ -1921,8 +1921,8 @@ export default function SolarCinematicLab() {
                   />
                 </div>
                 <div className="flex items-center gap-2 mt-2">
-                  <PalmTreeIcon className="w-3 h-3 text-[#C4623C]" />
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#5F554E] font-syne font-semibold">
+                  <PalmTreeIcon className="w-3 h-3 text-terracotta-deep" />
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#5F554E] font-syne font-semibold">
                     {card.label}
                   </span>
                 </div>
@@ -1988,7 +1988,7 @@ export default function SolarCinematicLab() {
             <span className="font-syne font-bold uppercase tracking-[0.35em] text-xs text-[#FAF7F2] block">
               MISE AU POINT CHIRURGICALE · TÉLÉMÉTRIE OPTIQUE
             </span>
-            <span className="font-mono text-[10px] text-[#D4A348] tracking-widest mt-1 block">
+            <span className="font-mono text-[11px] text-[#D4A348] tracking-widest mt-1 block">
               500M → 15M → 10CM
             </span>
           </div>
@@ -2148,7 +2148,7 @@ export default function SolarCinematicLab() {
         className="relative min-h-[120vh] py-32 px-8 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#F8F4EE] via-[#EFE8DC] to-[#F8F4EE] text-[#1C1714]"
       >
         <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-          <PalmSeal size={84} className="text-[#C4623C] mb-8" />
+          <PalmSeal size={84} className="text-terracotta-deep mb-8" />
 
           <h2
             ref={finaleTitleRef}
@@ -2156,7 +2156,7 @@ export default function SolarCinematicLab() {
           >
             Le luxe souverain
             <br />
-            <span className="italic text-[#C4623C]">du temps retrouvé</span>.
+            <span className="italic text-terracotta-deep">du temps retrouvé</span>.
           </h2>
 
           <p
@@ -2174,7 +2174,7 @@ export default function SolarCinematicLab() {
           >
             <Link
               href="/reservation"
-              className="inline-flex items-center gap-3.5 px-10 py-5 bg-[#C4623C] text-white text-xs uppercase tracking-[0.25em] font-syne font-semibold hover:bg-[#9E4524] transition-all duration-500 shadow-xl group"
+              className="inline-flex items-center gap-3.5 px-10 py-5 bg-terracotta-deep text-white text-xs uppercase tracking-[0.25em] font-syne font-semibold hover:bg-cocoa transition-all duration-500 shadow-xl group"
             >
               <PalmTreeIcon className="w-4 h-4 text-white group-hover:rotate-12 transition-transform" />
               <span>Réserver Votre Séjour</span>
@@ -2183,7 +2183,7 @@ export default function SolarCinematicLab() {
 
             <Link
               href="/evenements"
-              className="inline-flex items-center gap-2.5 px-8 py-5 border border-[#C4623C] text-[#C4623C] text-xs uppercase tracking-[0.2em] font-syne font-semibold hover:bg-[#C4623C] hover:text-white transition-all duration-500"
+              className="inline-flex items-center gap-2.5 px-8 py-5 border border-terracotta-deep text-terracotta-deep text-xs uppercase tracking-[0.2em] font-syne font-semibold hover:bg-terracotta-deep hover:text-white transition-all duration-500"
             >
               <span>Privatisation &amp; Événements</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -2193,14 +2193,14 @@ export default function SolarCinematicLab() {
 
         {/* Signature Finale de l'Atelier */}
         <div className="mt-32 text-center border-t border-[#D8CEBE] pt-8 w-full max-w-xl">
-          <div className="flex justify-center items-center gap-2 text-[#C4623C] mb-2">
-            <PalmTreeIcon className="w-4 h-4 text-[#C4623C]" />
+          <div className="flex justify-center items-center gap-2 text-terracotta-deep mb-2">
+            <PalmTreeIcon className="w-4 h-4 text-terracotta-deep" />
             <span className="text-[11px] tracking-[0.35em] uppercase font-syne font-semibold">
               La Maison d&apos;Akoula · Palace d&apos;Assinie-Mafia
             </span>
-            <PalmTreeIcon className="w-4 h-4 text-[#C4623C] scale-x-[-1]" />
+            <PalmTreeIcon className="w-4 h-4 text-terracotta-deep scale-x-[-1]" />
           </div>
-          <span className="text-[10px] tracking-[0.2em] uppercase text-[#7A6C62] font-mono">
+          <span className="text-[11px] tracking-[0.2em] uppercase text-[#7A6C62] font-mono">
             Atelier Cinématique Solaire · Direction Artistique Haute Couture
           </span>
         </div>
