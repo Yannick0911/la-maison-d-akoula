@@ -83,7 +83,7 @@ export default function Akwaba() {
         </span>
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 leading-tight mb-8">
           L&apos;hospitalité comme une{" "}
-          <span className="italic text-[#004741]">œuvre vivante</span>.
+          <span className="italic text-cyprus">œuvre vivante</span>.
         </h2>
 
         <div className="space-y-6 text-stone-700 font-light text-base md:text-lg">

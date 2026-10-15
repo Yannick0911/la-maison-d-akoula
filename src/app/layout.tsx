@@ -49,7 +49,7 @@ export default function RootLayout({
       lang="fr"
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F4EFEA] text-[#211D1A] bg-noise">
+      <body className="min-h-full flex flex-col bg-sable text-ink bg-noise">
         <SmoothScroll>
           <PageTransition>
             <Header />

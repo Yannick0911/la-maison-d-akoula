@@ -62,7 +62,7 @@ export default function StatRow({
         <div key={item.label} className="text-center">
           <p
             data-target={item.value}
-            className="stat-counter font-serif text-3xl md:text-5xl text-[#C46849]"
+            className="stat-counter font-serif text-3xl md:text-5xl text-terracotta"
           >
             {item.value}
           </p>

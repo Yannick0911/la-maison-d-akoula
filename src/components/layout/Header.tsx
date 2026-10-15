@@ -5,7 +5,7 @@ import MagneticButton from "@/components/ui/MagneticButton";
 export default function Header() {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-stone-200/60 bg-[#F4EFEA]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-stone-200/60 bg-sable/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
           <Link
             href="/"
@@ -41,7 +41,7 @@ export default function Header() {
             <summary className="list-none cursor-pointer border border-stone-300 px-4 py-2 text-xs uppercase tracking-wider font-medium text-stone-800">
               Menu
             </summary>
-            <div className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-stone-200 bg-[#F4EFEA] px-6 py-5 shadow-xl">
+            <div className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-stone-200 bg-sable px-6 py-5 shadow-xl">
               {siteConfig.nav.map((item) => (
                 <Link
                   key={item.href}
@@ -57,7 +57,7 @@ export default function Header() {
       </header>
 
       {/* Sticky Mobile Reservation Bar with >=44px touch target */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-[#F4EFEA]/95 backdrop-blur-md p-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-sable/95 backdrop-blur-md p-3 lg:hidden">
         <Link
           href="/reservation"
           className="flex items-center justify-center min-h-[44px] bg-terracotta-deep px-5 py-3 text-center text-xs uppercase tracking-[0.18em] font-semibold text-sable"

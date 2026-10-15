@@ -65,9 +65,9 @@ export function RedactedWord({
   accent?: "gold" | "terracotta" | "cyprus";
 }) {
   const accentColors = {
-    gold: "bg-[#EACB6E]",
-    terracotta: "bg-[#C46849]",
-    cyprus: "bg-[#004741]",
+    gold: "bg-gold",
+    terracotta: "bg-terracotta",
+    cyprus: "bg-cyprus",
   };
 
   return (

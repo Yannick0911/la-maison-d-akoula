@@ -17,7 +17,7 @@ export default function RoomCard({ room }: { room: Room }) {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute top-4 right-4 bg-stone-950/75 backdrop-blur-md px-3.5 py-1.5 text-xs uppercase tracking-wider text-[#F4EFEA]">
+          <div className="absolute top-4 right-4 bg-stone-950/75 backdrop-blur-md px-3.5 py-1.5 text-xs uppercase tracking-wider text-sable">
             Tarif à confirmer
           </div>
         </div>
