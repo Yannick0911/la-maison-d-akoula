@@ -71,6 +71,11 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li className="pt-2 border-t border-ivory/10">
+              <Link href="/lab" className="hover:text-ivory text-ivory/60 transition-colors">
+                L&apos;Atelier / Lab
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -105,9 +110,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10 px-6 py-6 text-center text-xs text-ivory/80 lg:px-10">
-        © {year} {siteConfig.name}. Tous droits réservés.
-        <DemoFooterLine />
+      <div className="border-t border-ivory/10 px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/80 lg:px-10">
+        <div>
+          © {year} {siteConfig.name}. Tous droits réservés.
+          <DemoFooterLine />
+        </div>
+        <Link href="/lab" className="hover:text-ivory text-ivory/60 transition-colors">
+          L&apos;Atelier / Lab
+        </Link>
       </div>
     </footer>
   );
