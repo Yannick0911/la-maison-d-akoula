@@ -5,6 +5,9 @@ import { rooms, PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { convertPrice, formatPrice, type CurrencyCode } from "@/lib/currency";
 import { validateStayDates, validateGuestCount } from "@/lib/booking-validation";
 import CurrencySelector from "@/components/booking/CurrencySelector";
+import { bookingMessage } from "@/lib/booking-message";
+import { waHref } from "@/lib/contact";
+import { siteConfig } from "@/lib/content/site";
 
 const MS_PER_NIGHT = 1000 * 60 * 60 * 24;
 
@@ -32,6 +35,11 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
 
   const totalMinXOF = nights * PRICE_RANGE_XOF.min;
   const totalMaxXOF = nights * PRICE_RANGE_XOF.max;
+  const estimate = `${formatPrice(convertPrice(totalMinXOF, currency), currency)} – ${formatPrice(convertPrice(totalMaxXOF, currency), currency)}`;
+  const whatsapp = waHref(
+    siteConfig.contact.phone,
+    bookingMessage({ roomName: room.name, checkIn, checkOut, nights, guests, estimate, name, email, phone })
+  );
 
   function handleStepOneSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -42,23 +50,44 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
     if (!error) setStep(2);
   }
 
+  // Rien n'est envoyé par ce site : la demande part quand le visiteur l'envoie depuis WhatsApp.
   function handleStepThreeSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (whatsapp) window.open(whatsapp, "_blank", "noopener,noreferrer");
     setStep(4);
   }
 
   if (step === 4) {
     return (
       <div className="rounded-2xl border border-azur/20 bg-ivory p-10 text-center">
-        <h2 className="font-display text-2xl text-ink">Votre demande a été transmise</h2>
-        <p className="mt-4 text-ink/70">
-          Merci {name.split(" ")[0] || ""}. Notre équipe vous recontactera à{" "}
-          <span className="font-medium text-ink">{email}</span> pour finaliser votre
-          réservation du {room.name} du {checkIn} au {checkOut}.
-        </p>
-        <p className="mt-2 text-sm text-ink/50">
-          Ceci est une demande de réservation — le règlement se fait avec notre équipe,
-          aucun paiement n&apos;est prélevé sur ce site.
+        {whatsapp ? (
+          <>
+            <h2 className="font-display text-2xl text-ink">Votre demande est prête dans WhatsApp</h2>
+            <p className="mt-4 text-ink/70">
+              WhatsApp s&apos;ouvre avec votre demande pré-remplie ({room.name}, du {checkIn} au{" "}
+              {checkOut}). Envoyez-la pour la transmettre à notre équipe : tant qu&apos;elle
+              n&apos;est pas envoyée, rien ne nous parvient.
+            </p>
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
+            >
+              Rouvrir WhatsApp
+            </a>
+          </>
+        ) : (
+          <>
+            <h2 className="font-display text-2xl text-ink">Démonstration</h2>
+            <p className="mt-4 text-ink/70">
+              En version finale, ce bouton transmettra votre demande à l&apos;équipe. Aucune
+              demande n&apos;a été envoyée.
+            </p>
+          </>
+        )}
+        <p className="mt-4 text-sm text-ink/70">
+          Le règlement se fait avec notre équipe, aucun paiement n&apos;est prélevé sur ce site.
         </p>
       </div>
     );
@@ -66,10 +95,10 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
 
   return (
     <div className="rounded-2xl border border-ink/10 bg-ivory p-8 sm:p-10">
-      <ol className="mb-8 flex gap-4 text-sm font-medium text-ink/40">
-        <li className={step >= 1 ? "text-terracotta" : undefined}>1. Séjour</li>
-        <li className={step >= 2 ? "text-terracotta" : undefined}>2. Estimation</li>
-        <li className={step >= 3 ? "text-terracotta" : undefined}>3. Coordonnées</li>
+      <ol className="mb-8 flex gap-4 text-sm font-medium text-ink/70">
+        <li className={step >= 1 ? "text-terracotta-deep" : undefined}>1. Séjour</li>
+        <li className={step >= 2 ? "text-terracotta-deep" : undefined}>2. Estimation</li>
+        <li className={step >= 3 ? "text-terracotta-deep" : undefined}>3. Coordonnées</li>
       </ol>
 
       {step === 1 && (
@@ -143,7 +172,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
 
           <button
             type="submit"
-            className="w-full rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+            className="w-full rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
           >
             Continuer
           </button>
@@ -158,14 +187,14 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
           </div>
 
           <div className="rounded-xl bg-sable p-6">
-            <p className="text-sm text-ink/60">
+            <p className="text-sm text-ink/70">
               {room.name} · {nights} nuit{nights > 1 ? "s" : ""} · {guests} voyageur
               {guests > 1 ? "s" : ""}
             </p>
-            <p className="mt-2 font-display text-3xl text-terracotta">
-              {formatPrice(convertPrice(totalMinXOF, currency), currency)} – {formatPrice(convertPrice(totalMaxXOF, currency), currency)}
+            <p className="mt-2 font-display text-3xl text-terracotta-deep">
+              {estimate}
             </p>
-            <p className="mt-1 text-xs text-ink/50">
+            <p className="mt-1 text-xs text-ink/70">
               Fourchette estimée selon pavillon (brief client) — tarif exact à confirmer par notre équipe.
             </p>
           </div>
@@ -181,7 +210,7 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="flex-1 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+              className="flex-1 rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
             >
               Continuer
             </button>
@@ -243,9 +272,9 @@ export default function BookingForm({ initialRoomSlug }: { initialRoomSlug?: str
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-full bg-terracotta px-6 py-3 text-sm font-semibold text-ivory hover:bg-terracotta-deep"
+              className="flex-1 rounded-full bg-terracotta-deep px-6 py-3 text-sm font-semibold text-ivory hover:bg-cocoa"
             >
-              Envoyer ma demande
+              Préparer ma demande WhatsApp
             </button>
           </div>
         </form>

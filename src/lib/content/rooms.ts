@@ -7,6 +7,8 @@ export type Room = {
   image: string;
 };
 
+// PROVISOIRE : noms, capacités et équipements absents des sources (akoula.ci, brief).
+// Contenu illustratif de la maquette, signalé sur /pavillons, à remplacer après signature.
 export const rooms: Room[] = [
   {
     slug: "pavillon-lagune",

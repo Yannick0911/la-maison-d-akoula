@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function StatRow({
   items,
@@ -14,10 +15,7 @@ export default function StatRow({
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -64,11 +62,11 @@ export default function StatRow({
         <div key={item.label} className="text-center">
           <p
             data-target={item.value}
-            className="stat-counter font-serif text-3xl md:text-5xl text-[#C46849]"
+            className="stat-counter font-serif text-3xl md:text-5xl text-terracotta"
           >
             {item.value}
           </p>
-          <p className="mt-2 text-xs uppercase tracking-widest text-stone-500 font-medium">
+          <p className="mt-2 text-xs uppercase tracking-widest text-stone-600 font-medium">
             {item.label}
           </p>
         </div>

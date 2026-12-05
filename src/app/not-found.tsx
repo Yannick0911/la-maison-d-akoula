@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section className="flex min-h-[70svh] flex-col items-center justify-center px-6 text-center">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-terracotta">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
         Erreur 404
       </p>
       <h1 className="mt-4 font-display text-4xl text-ink">
@@ -19,7 +19,7 @@ export default function NotFound() {
           Retour à l&apos;accueil
         </Button>
       </div>
-      <Link href="/contact" className="mt-4 text-sm text-ink/60 hover:text-terracotta">
+      <Link href="/contact" className="mt-4 text-sm text-ink/70 hover:text-terracotta-deep">
         Besoin d&apos;aide ? Contactez-nous
       </Link>
     </section>

@@ -17,7 +17,7 @@ export default function CurrencySelector({
           type="button"
           onClick={() => onChange(currency)}
           className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-            value === currency ? "bg-azur text-ivory" : "text-ink/60 hover:text-ink"
+            value === currency ? "bg-azur text-ivory" : "text-ink/70 hover:text-ink"
           }`}
         >
           {currency}

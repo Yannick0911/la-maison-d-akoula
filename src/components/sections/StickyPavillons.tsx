@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { rooms, PRICE_RANGE_XOF } from "@/lib/content/rooms";
 import { formatPrice } from "@/lib/currency";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function StickyPavillons() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,10 +16,7 @@ export default function StickyPavillons() {
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -49,17 +47,17 @@ export default function StickyPavillons() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#F4EFEA] py-24 px-6 lg:px-12"
+      className="relative bg-sable py-24 px-6 lg:px-12"
       aria-label="Pavillons & Suites d'exception"
     >
       <div className="mx-auto max-w-7xl mb-16 text-center">
-        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#C46849]">
+        <span className="text-xs uppercase tracking-[0.25em] font-semibold text-terracotta-deep">
           Demeures Singulières
         </span>
-        <h2 className="mt-3 font-display text-4xl sm:text-5xl text-[#211D1A]">
+        <h2 className="mt-3 font-display text-4xl sm:text-5xl text-ink">
           Pavillons & Suites d&apos;exception
         </h2>
-        <p className="mt-4 font-serif italic text-lg sm:text-xl text-[#211D1A]/70 max-w-2xl mx-auto">
+        <p className="mt-4 font-serif italic text-lg sm:text-xl text-ink/70 max-w-2xl mx-auto">
           Chaque espace a été sculpté pour prolonger la nature environnante
         </p>
       </div>
@@ -72,7 +70,7 @@ export default function StickyPavillons() {
             style={{
               top: `${90 + index * 12}px`,
             }}
-            className="sticky-room-card sticky rounded-3xl bg-[#FBF8F4] border border-[#211D1A]/10 p-6 sm:p-10 shadow-xl overflow-hidden will-change-transform"
+            className="sticky-room-card sticky rounded-3xl bg-ivory border border-ink/10 p-6 sm:p-10 shadow-xl overflow-hidden will-change-transform"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               {/* Image Column */}
@@ -84,7 +82,7 @@ export default function StickyPavillons() {
                   sizes="(min-width: 1024px) 60vw, 100vw"
                   className="object-cover transition-transform duration-700 hover:scale-105"
                 />
-                <div className="absolute top-4 left-4 bg-[#211D1A]/70 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white text-[11px] font-mono tracking-widest uppercase">
+                <div className="absolute top-4 left-4 bg-ink/70 backdrop-blur-md px-3.5 py-1.5 rounded-full text-white text-[11px] font-mono tracking-widest uppercase">
                   0{index + 1} / 0{rooms.length}
                 </div>
               </div>
@@ -92,13 +90,13 @@ export default function StickyPavillons() {
               {/* Text & Specs Column */}
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div>
-                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#004741]">
+                  <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-cyprus">
                     Jusqu&apos;à {room.maxGuests} invités
                   </span>
-                  <h3 className="mt-2 font-display text-2xl sm:text-3xl text-[#211D1A]">
+                  <h3 className="mt-2 font-display text-2xl sm:text-3xl text-ink">
                     {room.name}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#211D1A]/80">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/80">
                     {room.description}
                   </p>
                 </div>
@@ -108,7 +106,7 @@ export default function StickyPavillons() {
                   {room.amenities.map((amenity) => (
                     <span
                       key={amenity}
-                      className="text-[11px] font-medium tracking-wide bg-[#F4EFEA] border border-[#211D1A]/10 px-3 py-1 rounded-full text-[#211D1A]/80"
+                      className="text-[11px] font-medium tracking-wide bg-sable border border-ink/10 px-3 py-1 rounded-full text-ink/80"
                     >
                       {amenity}
                     </span>
@@ -116,12 +114,12 @@ export default function StickyPavillons() {
                 </div>
 
                 {/* Pricing & CTA */}
-                <div className="pt-4 border-t border-[#211D1A]/10 flex items-center justify-between">
+                <div className="pt-4 border-t border-ink/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#211D1A]/60 block">
+                    <span className="text-[11px] uppercase tracking-wider text-ink/70 block">
                       Tarif estimé / nuit, selon pavillon
                     </span>
-                    <span className="font-serif text-xl sm:text-2xl font-bold text-[#C46849]">
+                    <span className="font-serif text-xl sm:text-2xl font-bold text-terracotta">
                       {formatPrice(PRICE_RANGE_XOF.min, "XOF")} – {formatPrice(PRICE_RANGE_XOF.max, "XOF")}
                     </span>
                   </div>
@@ -129,7 +127,7 @@ export default function StickyPavillons() {
                   <MagneticButton>
                     <Link
                       href={`/reservation?room=${room.slug}`}
-                      className="inline-flex items-center justify-center bg-[#C46849] px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-white hover:bg-[#a8503a] transition-colors shadow-sm"
+                      className="inline-flex items-center justify-center bg-terracotta-deep px-6 py-2.5 text-xs uppercase tracking-[0.16em] font-medium text-sable hover:bg-cocoa transition-colors shadow-sm"
                     >
                       Réserver
                     </Link>

@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RotatingSeal from "@/components/ui/RotatingSeal";
 import MagneticButton from "@/components/ui/MagneticButton";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function LagoonDepthSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -16,10 +17,7 @@ export default function LagoonDepthSection() {
   useEffect(() => {
     if (typeof window === "undefined" || !sectionRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +60,7 @@ export default function LagoonDepthSection() {
         className="pointer-events-none absolute inset-x-0 top-12 text-center will-change-transform opacity-15"
         aria-hidden="true"
       >
-        <span className="font-display font-black text-[22vw] leading-none uppercase tracking-tighter text-[#004741]">
+        <span className="font-display font-black text-[22vw] leading-none uppercase tracking-tighter text-cyprus">
           PALACE
         </span>
       </div>
@@ -71,30 +69,27 @@ export default function LagoonDepthSection() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Editorial & Storytelling */}
           <div className="lg:col-span-6 z-20">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C46849]/30 bg-[#F4EFEA] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#C46849]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-terracotta/30 bg-sable px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-deep">
               Palace d&apos;exception • Assinie
             </span>
 
-            <h2 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl text-[#211D1A] leading-[1.12]">
+            <h2 className="mt-6 font-display text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.12]">
               L&apos;art de vivre solaire,{" "}
-              <span className="italic font-normal text-[#004741]">
+              <span className="italic font-normal text-cyprus">
                 entre ciel et eaux
               </span>
             </h2>
 
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#211D1A]/80 max-w-lg">
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-ink/80 max-w-lg">
               Conçu comme un havre de sérénité brute et précieuse, La Maison d&apos;Akoula
               réinvente le luxe ivoirien. Une architecture aux essences locales,
               baignée par la brise marine et bercée par le miroir de la lagune.
             </p>
 
-            {/* Note éditoriale & Signature */}
-            <div className="mt-8 border-l-2 border-[#C46849] pl-5 py-1">
-              <p className="font-serif italic text-lg sm:text-xl text-[#6F4E37]">
+            {/* Note éditoriale (texte illustratif, sans attribution) */}
+            <div className="mt-8 border-l-2 border-terracotta pl-5 py-1">
+              <p className="font-serif italic text-lg sm:text-xl text-cocoa">
                 « Ici, chaque coucher de soleil sur la lagune est une cérémonie silencieuse. »
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-widest text-[#211D1A]/60 font-sans">
-                — Direction de La Maison d&apos;Akoula
               </p>
             </div>
 
@@ -102,7 +97,7 @@ export default function LagoonDepthSection() {
               <MagneticButton>
                 <Link
                   href="/reservation"
-                  className="inline-flex items-center justify-center bg-[#004741] px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-[#F4EFEA] hover:bg-[#0E3D38] transition-colors shadow-md"
+                  className="inline-flex items-center justify-center bg-cyprus px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium text-sable hover:bg-[#0E3D38] transition-colors shadow-md"
                 >
                   Découvrir les Séjours
                 </Link>
@@ -110,7 +105,7 @@ export default function LagoonDepthSection() {
 
               <Link
                 href="/galerie"
-                className="text-xs uppercase tracking-[0.18em] font-semibold text-[#004741] hover:text-[#C46849] transition-colors underline underline-offset-8"
+                className="text-xs uppercase tracking-[0.18em] font-semibold text-cyprus hover:text-terracotta-deep transition-colors underline underline-offset-8"
               >
                 Explorer la galerie
               </Link>
@@ -121,7 +116,7 @@ export default function LagoonDepthSection() {
           <div className="relative lg:col-span-6 flex justify-center z-10">
             <div
               ref={frontImageRef}
-              className="relative w-full max-w-md lg:max-w-lg aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-8 border-[#F4EFEA] will-change-transform"
+              className="relative w-full max-w-md lg:max-w-lg aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-8 border-sable will-change-transform"
             >
               <Image
                 src="/images/la-maison-d-akoula.jpg"

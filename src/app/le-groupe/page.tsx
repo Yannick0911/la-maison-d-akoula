@@ -28,7 +28,7 @@ export default function LeGroupePage() {
           {founders.map((founder) => (
             <div key={founder.name}>
               <p className="font-display text-lg text-ink">{founder.name}</p>
-              <p className="text-sm text-ink/60">{founder.role}</p>
+              <p className="text-sm text-ink/70">{founder.role}</p>
             </div>
           ))}
         </div>
@@ -55,7 +55,7 @@ export default function LeGroupePage() {
               </div>
               <div>
                 <h2 className="font-display text-2xl text-ink">{property.name}</h2>
-                <p className="mt-2 text-sm font-medium text-terracotta">
+                <p className="mt-2 text-sm font-medium text-terracotta-deep">
                   {property.tagline}
                 </p>
                 <p className="mt-4 text-ink/70">{property.description}</p>

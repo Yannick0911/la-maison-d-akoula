@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface RedactedRevealProps {
   children: ReactNode;
@@ -18,10 +19,7 @@ export default function RedactedReveal({
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -67,9 +65,9 @@ export function RedactedWord({
   accent?: "gold" | "terracotta" | "cyprus";
 }) {
   const accentColors = {
-    gold: "bg-[#EACB6E]",
-    terracotta: "bg-[#C46849]",
-    cyprus: "bg-[#004741]",
+    gold: "bg-gold",
+    terracotta: "bg-terracotta",
+    cyprus: "bg-cyprus",
   };
 
   return (

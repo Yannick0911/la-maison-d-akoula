@@ -9,6 +9,7 @@ import { siteConfig } from "@/lib/content/site";
 import LagoonCanvas from "@/components/ui/LagoonCanvas";
 import MagneticButton from "@/components/ui/MagneticButton";
 import RotatingSeal from "@/components/ui/RotatingSeal";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
@@ -18,10 +19,7 @@ export default function Hero() {
   useEffect(() => {
     if (typeof window === "undefined" || !containerRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -94,10 +92,10 @@ export default function Hero() {
       {/* Hero Content */}
       <div
         ref={contentRef}
-        className="relative z-10 mx-auto w-full max-w-5xl px-6 text-center text-[#F4EFEA] lg:px-10"
+        className="relative z-10 mx-auto w-full max-w-5xl px-6 text-center text-sable lg:px-10"
       >
-        <div className="hero-eyebrow mb-6 inline-flex items-center gap-3 border border-stone-200/20 bg-stone-950/40 backdrop-blur-md px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-[#EACB6E]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#C46849]" />
+        <div className="hero-eyebrow mb-6 inline-flex items-center gap-3 border border-stone-200/20 bg-stone-950/40 backdrop-blur-md px-4 py-1.5 text-xs uppercase tracking-[0.3em] text-gold">
+          <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
           <span>{siteConfig.positioning}</span>
         </div>
 
@@ -115,7 +113,7 @@ export default function Hero() {
           <MagneticButton className="hero-cta">
             <Link
               href="/reservation"
-              className="inline-flex items-center justify-center px-9 py-4 bg-[#C46849] text-[#F4EFEA] hover:bg-[#d57858] transition-colors text-xs uppercase tracking-[0.22em] font-medium shadow-lg"
+              className="inline-flex items-center justify-center px-9 py-4 bg-terracotta-deep text-sable hover:bg-cocoa transition-colors text-xs uppercase tracking-[0.22em] font-medium shadow-lg"
             >
               Réserver votre séjour
             </Link>
@@ -123,7 +121,7 @@ export default function Hero() {
           <MagneticButton className="hero-cta">
             <Link
               href="/le-groupe"
-              className="inline-flex items-center justify-center px-9 py-4 border border-[#F4EFEA]/30 bg-stone-900/30 backdrop-blur-md text-[#F4EFEA] hover:bg-stone-900/60 transition-colors text-xs uppercase tracking-[0.22em] font-medium"
+              className="inline-flex items-center justify-center px-9 py-4 border border-sable/30 bg-stone-900/30 backdrop-blur-md text-sable hover:bg-stone-900/60 transition-colors text-xs uppercase tracking-[0.22em] font-medium"
             >
               Découvrir la Maison
             </Link>

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface RotatingSealProps {
   className?: string;
@@ -18,10 +19,7 @@ export default function RotatingSeal({
   useEffect(() => {
     if (typeof window === "undefined" || !sealRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +60,7 @@ export default function RotatingSeal({
         </defs>
 
         {/* Circular text */}
-        <text className="text-[10.5px] uppercase font-sans font-semibold tracking-[0.22em] fill-[#C46849]">
+        <text className="text-[10.5px] uppercase font-sans font-semibold tracking-[0.22em] fill-terracotta">
           <textPath href="#seal-circle-path" startOffset="0%">
             LA MAISON D&apos;AKOULA • PALACE 5★ • ASSINIE-MAFIA •
           </textPath>

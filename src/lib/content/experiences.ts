@@ -32,7 +32,7 @@ export const beachClub: Experience = {
 };
 
 export const brunch: Experience = {
-  title: "Brunch dominicaux Akoula",
+  title: "Brunchs dominicaux Akoula",
   intro:
     "Un rendez-vous exclusif chaque dimanche : buffet gourmand, musique live et ambiance solaire face à la lagune, dans le pur esprit Akoula.",
   highlights: [
@@ -51,7 +51,7 @@ export const events: Experience = {
   highlights: [
     "Capacité modulable jusqu'à 500 personnes",
     "Traversées lagunaires organisées",
-    "Sonorisation et coordination inclus",
+    "Sonorisation et coordination incluses",
     "Parking et sécurité sur site",
   ],
   image: "evenement.jpg",

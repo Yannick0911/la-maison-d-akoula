@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode, type HTMLAttributes } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface MagneticButtonProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -23,11 +24,8 @@ export default function MagneticButton({
 
     // Only enable on precise pointing devices (mouse/trackpad), not touch
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
-    if (!isFinePointer || prefersReducedMotion) return;
+    if (!isFinePointer || prefersReducedMotion()) return;
 
     const xTo = gsap.quickTo(el, "x", { duration: 0.8, ease: "power3.out" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.8, ease: "power3.out" });

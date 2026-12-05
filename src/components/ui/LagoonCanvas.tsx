@@ -2,22 +2,18 @@
 
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
+import { canRunLagoon, readWebGLEnvironment } from "@/lib/capabilities";
 
-// Three.js ne part dans un chunk séparé que s'il est réellement utilisé (règle 40).
+// Three.js part dans un chunk séparé, importé seulement si la garde l'autorise (P7, règle 40).
+// La photo du hero (next/image, priority) sert de poster : sans 3D, elle reste seule.
 const LagoonWater = dynamic(() => import("./LagoonWater"), { ssr: false });
 
 const emptySubscribe = () => () => {};
 
+// Décidé une fois par chargement : basculer en plein défilement serait pire qu'un choix stable.
 let wanted: boolean | undefined;
-// Pointeur fin, mouvement autorisé et WebGL disponible : sinon repli statique (photo du hero).
 function canvasWanted() {
-  if (wanted === undefined) {
-    const gl = document.createElement("canvas");
-    wanted =
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !window.matchMedia("(pointer: coarse)").matches &&
-      !!(gl.getContext("webgl2") || gl.getContext("webgl"));
-  }
+  wanted ??= canRunLagoon(readWebGLEnvironment());
   return wanted;
 }
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion";
 
 interface MarqueeScrubProps {
   items: string[];
@@ -21,10 +22,7 @@ export default function MarqueeScrub({
   useEffect(() => {
     if (typeof window === "undefined" || !trackRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -81,10 +79,10 @@ export default function MarqueeScrub({
         {duplicated.map((item, idx) => (
           <span
             key={idx}
-            className="flex items-center gap-12 text-sm tracking-[0.25em] uppercase text-stone-500 font-medium"
+            className="flex items-center gap-12 text-sm tracking-[0.25em] uppercase text-stone-600 font-medium"
           >
             <span>{item}</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C46849]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
           </span>
         ))}
       </div>

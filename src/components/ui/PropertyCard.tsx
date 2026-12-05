@@ -8,7 +8,7 @@ export default function PropertyCard({ property }: { property: Property }) {
     >
       <div>
         <h3 className="font-display text-xl text-ink">{property.name}</h3>
-        <p className="mt-2 text-sm font-medium text-terracotta">
+        <p className="mt-2 text-sm font-medium text-terracotta-deep">
           {property.tagline}
         </p>
         <p className="mt-4 text-sm text-ink/70">{property.description}</p>

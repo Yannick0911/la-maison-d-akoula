@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Experience } from "@/lib/content/experiences";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function ExperienceHero({ experience }: { experience: Experience }) {
   const containerRef = useRef<HTMLElement>(null);
@@ -14,10 +15,7 @@ export default function ExperienceHero({ experience }: { experience: Experience 
     if (typeof window === "undefined" || !containerRef.current || !imageRef.current)
       return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -57,14 +55,14 @@ export default function ExperienceHero({ experience }: { experience: Experience 
         <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-900/40 to-stone-950/20" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 text-[#F4EFEA] lg:px-12">
+      <div className="relative z-10 mx-auto w-full max-w-5xl px-6 text-sable lg:px-12">
         <span className="text-xs uppercase tracking-[0.28em] text-[#E8A38A] font-medium block mb-3">
           Expérience Signature
         </span>
-        <h1 className="font-serif text-4xl sm:text-6xl text-[#F4EFEA] leading-tight mb-4">
+        <h1 className="font-serif text-4xl sm:text-6xl text-sable leading-tight mb-4">
           {experience.title}
         </h1>
-        <p className="max-w-2xl text-base sm:text-lg text-[#F4EFEA]/85 font-light leading-relaxed">
+        <p className="max-w-2xl text-base sm:text-lg text-sable/85 font-light leading-relaxed">
           {experience.intro}
         </p>
       </div>

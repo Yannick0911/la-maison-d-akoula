@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Emblème central du sceau Akoula (RotatingSeal) : disque cyprus, astre doré, anneau terracotta -->
+  <circle cx="32" cy="32" r="31" fill="#F4EFEA"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#C46849" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" fill="#004741"/>
+  <path d="M32 15 L35.6 27 L47.6 28.2 L38 35.4 L41.6 47.4 L32 40.2 L22.4 47.4 L26 35.4 L16.4 28.2 L28.4 27 Z" fill="#EACB6E"/>
+</svg>

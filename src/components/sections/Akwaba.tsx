@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { akwaba } from "@/lib/content/properties";
 import TextReveal from "@/components/ui/TextReveal";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function Akwaba() {
   const imageWrapRef = useRef<HTMLDivElement>(null);
@@ -13,10 +14,7 @@ export default function Akwaba() {
   useEffect(() => {
     if (typeof window === "undefined" || !imageWrapRef.current) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -80,12 +78,12 @@ export default function Akwaba() {
 
       {/* Editorial Content with scroll-linked word-by-word reveal */}
       <div className="lg:pl-6">
-        <span className="text-xs uppercase tracking-[0.28em] text-[#C46849] font-medium block mb-4">
+        <span className="text-xs uppercase tracking-[0.28em] text-terracotta-deep font-medium block mb-4">
           {akwaba.title}
         </span>
         <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-stone-900 leading-tight mb-8">
           L&apos;hospitalité comme une{" "}
-          <span className="italic text-[#004741]">œuvre vivante</span>.
+          <span className="italic text-cyprus">œuvre vivante</span>.
         </h2>
 
         <div className="space-y-6 text-stone-700 font-light text-base md:text-lg">
@@ -99,12 +97,12 @@ export default function Akwaba() {
             <p className="font-serif italic text-xl text-stone-900">
               {akwaba.signatureName}
             </p>
-            <p className="text-xs uppercase tracking-widest text-stone-400 mt-1">
+            <p className="text-xs uppercase tracking-widest text-stone-600 mt-1">
               {akwaba.signatureRole}
             </p>
           </div>
           <div className="text-right">
-            <span className="font-serif italic text-sm text-[#C46849]">
+            <span className="font-serif italic text-sm text-terracotta-deep">
               Assinie-Mafia, Côte d&apos;Ivoire
             </span>
           </div>

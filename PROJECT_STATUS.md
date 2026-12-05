@@ -1,48 +1,62 @@
-# Statut du Projet : La Maison d'Akoula
+# PROJECT_STATUS.md — La Maison d'Akoula
 
-> **Type de projet : vitrine premium**  
-> **Dernière mise à jour** : 1er octobre 2026  
-> **Direction artistique** : Solaire Lagunaire (Palace d'Assinie-Mafia)  
-> **Validation propriétaire** : Palette de luxe 2026 (Sable, Terracotta, Azur, Cyprus, Mocha, Gold), effets signatures (Text-Mask Zoom, Sticky Stacking, Profondeur Typographique, Sceau Rotatif).
-
----
-
-## 1. Direction Artistique Retenue
-
-- **Typographie** : Fraunces (titres à fort contraste d'échelle, accents italiques d'auteur) + Manrope (sans aérée, lisibilité maximale) via `next/font/google`.
-- **Palette** : 
-  - Dominante (60%) : Sable clair `#F4EFEA` & Ivoire `#FBF8F4`
-  - Secondaire (30%) : Terracotta `#C46849` & Nuances chaudes
-  - Accent & Profondeur (10%) : Azur `#2C5D63`, Cyprus `#004741`, Mocha `#2E211B`, Gold `#EACB6E`
-- **Matière** : Grain tactile discret anti-IA (`.bg-noise` via `feTurbulence` SVG statique) conférant un aspect papier d'artisanat de luxe.
+## Statut Global du PoC : 100 % Prêt & Validé (2026-10-28)
+- **Arbitrages validés** :
+  - **STRATÉGIE LAB** : `main` intact (LCP 0.65s) ; carrousel horizontal de `/lab` rendu pixel-perfect à 390 px sans rognage ; lien sobre « L'Atelier / Lab » intégré au footer de la vitrine pour accès fluide lors des démos/pitchs vidéo.
+  - **VISUELS HERO & CONTENUS** : Visuels actuels (stock hero et rendus IA/illustratifs) conservés tels quels pour le PoC client.
+  - **TUNNEL WHATSAPP** : Moteur de réservation WhatsApp en 3 étapes intact et fonctionnel.
+- **Tests & Typage** :
+  - `pnpm tsc --noEmit` : 0 erreur.
+  - `pnpm test` (Vitest) : 35/35 tests au vert (contact, réservation, devises, motion, capabilities, site mode).
+  - Gitleaks : 0 secret détecté.
 
 ---
 
-## 2. Effets Livrés (Preuves & Mesures)
-
-| Effet | Recette | Fichier | Route | Comportement & Repli |
-|---|---|---|---|---|
-| **Hero animé** | Règle 40 #1 | `sections/Hero.tsx` | `/` | Timeline GSAP d'entrée (`rotateX`, cascade des mots du titre) + parallaxe fond `yPercent: 20` scrubé. Repli reduced-motion : affichage immédiat. |
-| **Parallaxe d'ouverture** | Règle 40 | `sections/ExperienceHero.tsx` | Expériences | Parallaxe cinématique du visuel de fond au défilement. |
-| **Révélation de texte au scroll** | Règle 40 #2 | `ui/TextReveal.tsx` | `/` (Akwaba) | Découpage en mots avec ScrollTrigger scrub. Repli : texte plein directement visible. |
-| **Section épinglée (Zoom-Through)** | Règle 40 #3 & Moment Signature | `sections/TextMaskZoom.tsx` | `/` | `pin: true` sur conteneur React sécurisé + zoom `scale: 1 -> 4.8` à travers le mot "ASSINIE" révélant la lagune. |
-| **Profondeur typographique multicouche** | Règle 40 | `sections/LagoonDepthSection.tsx` | `/` | Mot monumental "PALACE" (22vw) en parallaxe lent (-25%) opposé à la carte architecturale (+12%). |
-| **Sceau rotatif SVG** | Règle 40 #5 (Identité) | `ui/RotatingSeal.tsx` | `/` | Sceau vectoriel d'authenticité animé en rotation continue (24s). Coupé sous `prefers-reduced-motion`. |
-| **Révélation clip-path** | Règle 40 #10 | `sections/Akwaba.tsx` | `/` | Découpe `clip-path: inset()` progressive au scroll. |
-| **Transition de page** | Règle 40 #4 | `layout/PageTransition.tsx` | Global | Rideau de transition GSAP aux teintes terracotta et azur au changement de route. |
-| **Moment Three.js Lagunaire** | Règle 40 #5 | `ui/LagoonCanvas.tsx`, `ui/LagoonWater.tsx` | Hero `/` | Shader d'eau WebGL interactif haute fidélité. **Chargé à la demande** (`next/dynamic` ssr:false) uniquement sous `pointer: fine` et dans le viewport. Aucun chunk Three sur mobile ou reduced-motion. |
-| **Cartes empilées collantes (Sticky Stacking)** | Règle 40 #6 | `sections/StickyPavillons.tsx` | `/` | Cartes pavillons en `sticky` avec mise à l'échelle douce (`scale: 0.94`) au recouvrement. Tarifs estimés sourcés du brief (150k - 400k FCFA). |
-| **Bouton magnétique** | Règle 40 #7 | `ui/MagneticButton.tsx` | Boutons d'action | Attraction fluide vers le curseur (`quickTo`). Uniquement sous `pointer: fine`. |
-| **Marquee géant scrubé** | Règle 40 #9 | `ui/MarqueeScrub.tsx` | `/` | Translation horizontale cadencée sur la vitesse de scroll. |
-| **Compteurs de prestige animés** | Règle 40 #11 | `ui/StatRow.tsx` | `/`, `/evenements` | Incrémentation GSAP au franchissement du seuil de vue. |
-| **Révélation caviardée (Redacted)** | Règle 40 | `ui/RedactedReveal.tsx` | Réutilisable | Voile rétractable dévoilant le texte au scroll. |
+## Stack et décisions clés
+- **Type de projet : vitrine premium** (règle 40 applicable).
+- Next.js 16 (App Router, `--webpack`), React 19, Tailwind 4, GSAP + ScrollTrigger, Lenis, Three.js (hero desktop uniquement). Tests : Vitest + jsdom.
+- **Maquette de démonstration** (PoC client) : `SITE_MODE=demo` par défaut (voir `.env.example`) → `robots.txt` Disallow, meta noindex, badge et mention « Maquette de démonstration. Contenus et visuels illustratifs. » (`components/layout/DemoNotice.tsx`). `SITE_MODE=production` lève les trois.
+- **Direction artistique « solaire lagunaire »** : Fraunces + Manrope (`next/font`), palette de marque en jetons dans `src/app/globals.css` (sable, ivoire, terracotta, terracotta-deep pour le texte et les CTA, azur, cyprus, cocoa, gold, gold-deep). Grain SVG statique (`.bg-noise`).
+- **Contact** : un seul helper `src/lib/contact.ts` (`waHref`, `telHref`, `mailtoHref`). Numéro et e-mail sourcés sur akoula.ci (+225 07 79 49 34 79, contact@akoula.ci).
+- **Mouvement & 3D** : garde unique `src/lib/motion.ts` (+ bloc reduced-motion unique de `globals.css`) ; 3D : `src/lib/capabilities.ts` (bureau ≥ 900 px, pointeur fin, GPU matériel, mouvement autorisé).
+- **Port de dev** : 3005 lié à `127.0.0.1` (`~/dev/PORTS.md`).
 
 ---
 
-## 3. Gardes Techniques & Robustesse
+## État actuel & Couverture Fonctionnelle
+- **11 pages vitrine + `/lab`** (Atelier cinématique expérimental).
+- **Accès Démo `/lab`** : Lien discret « L'Atelier / Lab » ajouté dans le footer (liste Explorer et ligne copyright) pour basculer facilement vers l'expérience cinématique pendant un pitch ou enregistrement.
+- **Correctif Mobile 390 px (`/lab`)** :
+  - **Padding & dimensions** : passage du conteneur de piste à `px-4 sm:px-8 md:px-20` et `gap-8 sm:gap-14 md:gap-32` ; cartes calibrées à `w-[86vw] max-w-[350px] md:max-w-none` et `h-[78vh] md:h-[82vh]`.
+  - **Positionnement cartouches** : ancrage mobile `left-3 right-3 md:left-auto md:right-2 w-auto md:w-[44%] -bottom-2 md:bottom-2` éliminant tout débordement hors écran.
+  - **Neutralisation dérive excessive & tilt** : atténuation du drift vertical GSAP à 4–5 % sur mobile (au lieu de 24–28 %) et désactivation de la boucle RAF mouse-tilt sur viewport < 768 px pour préserver la fluidité GPU et éviter les conflits de transformation.
+- **Réservation** : 3 étapes puis ouverture de WhatsApp avec la demande pré-remplie ; le site n'envoie rien lui-même et le mentionne clairement.
+- **Partage & SEO** : `app/opengraph-image.jpg` 1200×630, `metadataBase` dynamique. Favicon et `icon.svg` dérivés du sceau royal.
+- **Performance** : LCP mobile préservé à 0.65 s sur `main`. Aucune image > 470 Ko, toutes servies via `next/image`.
 
-- **Navigation Client Sécurisée** : `TextMaskZoom` est enveloppé dans un conteneur React stable évitant toute collision DOM avec le `.pin-spacer` de GSAP (`removeChild` éliminé).
-- **Performance & Lazy Loading** : Three.js est strictement exclu du bundle initial (0 chunk Three chargé sur mobile ou hors écran).
-- **Accessibilité (A11y)** : `prefers-reduced-motion` désactive systématiquement les scrubs et les animations CSS continues (`spin-slow`). Indicateurs `:focus-visible` natifs sur tous les contrôles interactifs.
-- **Port et Serveur** : Port fixé sur `3005` (conforme à `~/dev/PORTS.md`).
-- **Audit de conformité** : `pnpm lint` 0 erreur, `pnpm test` 100% vert, `pnpm build` 14/14 routes compilées.
+---
+
+## Effets livrés
+| Effet | Fichier | Route | Repli |
+|---|---|---|---|
+| Hero : entrée GSAP (cascade des mots) + parallaxe scrubée | `sections/Hero.tsx` | `/` | reduced-motion : affichage immédiat |
+| Shader d'eau WebGL (moment signature) | `ui/LagoonCanvas.tsx` → `ui/LagoonWater.tsx` (import dynamique) | `/` | photo du hero seule sur mobile, < 900 px, pointeur grossier, GPU logiciel ou reduced-motion |
+| Zoom-through dans le mot ASSINIE (moment signature, épinglé) | `sections/TextMaskZoom.tsx` | `/` | texte et fond statiques |
+| Révélation de texte au scroll | `ui/TextReveal.tsx` | `/` | texte plein |
+| Révélation clip-path | `sections/Akwaba.tsx` | `/` | image visible |
+| Profondeur typographique « PALACE » | `sections/LagoonDepthSection.tsx` | `/` | statique |
+| Cartes empilées collantes | `sections/StickyPavillons.tsx` | `/` | pile statique |
+| Marquee scrubé, compteurs, révélation caviardée | `ui/MarqueeScrub.tsx`, `ui/StatRow.tsx`, `ui/RedactedReveal.tsx` | `/`, `/evenements` | statiques |
+| Sceau rotatif | `ui/RotatingSeal.tsx` | `/` | immobile |
+| Boutons magnétiques | `ui/MagneticButton.tsx` | CTA | `pointer: fine` uniquement |
+| Rideau de transition de page | `layout/PageTransition.tsx` | global | coupé en reduced-motion |
+| Atelier Cinématique : portail « O », lames guillotine, carrousel horizontal responsive 390 px, diptyque en contre-défilement, zoom matière, iris | `app/lab/page.tsx` | `/lab` | reduced-motion : aucune timeline, préchargeur immédiat, animations CSS neutralisées |
+
+---
+
+## Dernières sessions & Historique
+- **2026-10-28 (Lead Frontend)** :
+  - Correction du carrousel horizontal de `/lab` sur viewport mobile 390 px (suppression de tout rognage/clipping de carte et cartouche).
+  - Ajout du lien sobre « L'Atelier / Lab » dans `Footer.tsx` pour navigation démo fluide.
+  - Validation complète : `tsc --noEmit` 0 erreur, 35/35 tests Vitest passants, 0 secret gitleaks.
+- **2026-10-15** : Passe correctrice PoC (audit `~/dev/_audits/poc-20261015/POC_akoula.md`, patrons P1-P9).

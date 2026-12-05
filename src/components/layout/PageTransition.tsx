@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -16,10 +17,7 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion || !curtainRef.current) return;
+    if (prefersReducedMotion() || !curtainRef.current) return;
 
     const curtain = curtainRef.current;
     const ctx = gsap.context(() => {
@@ -50,14 +48,14 @@ export default function PageTransition({ children }: { children: ReactNode }) {
       <div
         ref={curtainRef}
         aria-hidden="true"
-        className="fixed inset-0 z-50 pointer-events-none hidden bg-[#C46849]"
+        className="fixed inset-0 z-50 pointer-events-none hidden bg-terracotta"
         style={{
           backgroundImage:
             "linear-gradient(135deg, rgba(196, 104, 73, 0.98), rgba(44, 93, 99, 0.95))",
         }}
       >
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="font-serif italic text-2xl tracking-widest text-[#F4EFEA] opacity-90">
+          <span className="font-serif italic text-2xl tracking-widest text-sable opacity-90">
             LA MAISON D&apos;AKOULA
           </span>
         </div>
