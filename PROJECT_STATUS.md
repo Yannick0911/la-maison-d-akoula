@@ -1,4 +1,4 @@
-# PROJECT_STATUS.md — La Maison d'Akoula
+# PROJECT_STATUS.md - La Maison d'Akoula
 
 ## Statut Global du PoC : 100 % Prêt & Validé (2026-10-28)
 - **Arbitrages validés** :
