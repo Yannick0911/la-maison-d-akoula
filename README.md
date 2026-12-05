@@ -1,4 +1,4 @@
-# La Maison d'Akoula — 5-Star Eco-Artistic Palace Digital Experience
+# La Maison d'Akoula | 5-Star Eco-Artistic Palace Digital Experience
 
 **Live Demo:** [https://maison-akoula-poc.vercel.app](https://maison-akoula-poc.vercel.app)
 
@@ -8,7 +8,7 @@
 ![QA](https://img.shields.io/badge/Verification-35/35_automated_tests_·_LCP_0.65s-2ea44f?style=flat-square)
 ![Type](https://img.shields.io/badge/Showcase-Creative_Engineering_Concept-111111?style=flat-square)
 
-> **Creative Engineering Concept / Unsolicited Redesign** — Independent technical proof-of-concept created to demonstrate high-craft frontend engineering, motion design, and conversion-focused architecture for **Luxury Eco-Artistic Resort & Palace (Assinie-Mafia, Côte d'Ivoire)**. Not officially affiliated with the brand.
+> **Creative Engineering Concept / Unsolicited Redesign** | Independent technical proof-of-concept created to demonstrate high-craft frontend engineering, motion design, and conversion-focused architecture for **Luxury Eco-Artistic Resort & Palace (Assinie-Mafia, Côte d'Ivoire)**. Not officially affiliated with the brand.
 
 ---
 
@@ -60,4 +60,4 @@ pnpm dev  # or npm run dev
 
 ## Author
 
-Built by **Yannick Sica** — Full-Stack Engineer, Creative Developer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
+Built by **Yannick Sica** | Full-Stack Engineer, Creative Developer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
