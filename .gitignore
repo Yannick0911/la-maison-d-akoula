@@ -42,3 +42,5 @@ yarn-error.log*
 next-env.d.ts
 
 .visual-check/
+videos/
+qa-screenshots/
