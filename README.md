@@ -1,5 +1,8 @@
 # La Maison d'Akoula — 5-Star Eco-Artistic Palace Digital Experience
 
+**Live Demo:** [https://maison-akoula-poc.vercel.app](https://maison-akoula-poc.vercel.app)
+
+
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Motion](https://img.shields.io/badge/Motion-GSAP_+_Lenis-88CE02?style=flat-square&logo=greensock&logoColor=black)
 ![QA](https://img.shields.io/badge/Verification-35/35_automated_tests_·_LCP_0.65s-2ea44f?style=flat-square)
